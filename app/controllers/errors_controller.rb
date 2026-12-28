@@ -11,8 +11,6 @@ class ErrorsController < ActionController::Base
     '/api/templates/html',
     '/submissions/pdf',
     '/api/submissions/pdf',
-    '/templates/pdf',
-    '/api/templates/pdf',
     '/templates/doc',
     '/api/templates/doc',
     '/templates/docx',
