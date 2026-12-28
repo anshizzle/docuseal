@@ -128,7 +128,7 @@ class ApplicationController < ActionController::Base
     account = Account.create!(name: "Demo #{SecureRandom.hex(3)}")
 
     sign_in(account.users.create!(first_name: 'Demo', last_name: 'User',
-                                  email: "#{SecureRandom.hex}@docuseal.com", password: SecureRandom.hex))
+                                  email: "#{SecureRandom.hex}@esign.thinksys.com", password: SecureRandom.hex))
   end
 
   def current_account

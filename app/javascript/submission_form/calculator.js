@@ -25,7 +25,7 @@
  * SOFTWARE.
  *
  * Modifications and JavaScript port
- * Copyright (c) 2026 DocuSeal, LLC
+ * Copyright (c) 2026 ThinkSys Inc.
  */
 
 class CalculatorError extends Error { constructor (msg) { super(msg); this.name = 'CalculatorError' } }

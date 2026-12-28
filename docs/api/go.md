@@ -3,9 +3,9 @@
 The API endpoint provides the ability to retrieve a list of available submissions.
 
 ```go
-ds := docuseal.NewClient("API_KEY", docuseal.WithBaseURL("https://api.docuseal.com"))
+ds := esign.NewClient("API_KEY", esign.WithBaseURL("https://api.esign.thinksys.com"))
 
-submissions, err := ds.GetSubmissions(context.Background(), &docuseal.GetSubmissionsParams{Limit: docuseal.Int(10)})
+submissions, err := ds.GetSubmissions(context.Background(), &esign.GetSubmissionsParams{Limit: esign.Int(10)})
 ```
 
 ```json
@@ -118,7 +118,7 @@ submissions, err := ds.GetSubmissions(context.Background(), &docuseal.GetSubmiss
 The API endpoint provides the functionality to retrieve information about a submission.
 
 ```go
-ds := docuseal.NewClient("API_KEY", docuseal.WithBaseURL("https://api.docuseal.com"))
+ds := esign.NewClient("API_KEY", esign.WithBaseURL("https://api.esign.thinksys.com"))
 
 submission, err := ds.GetSubmission(context.Background(), 1001)
 ```
@@ -155,7 +155,7 @@ submission, err := ds.GetSubmission(context.Background(), 1001)
 This endpoint returns a list of partially filled documents for a submission. If the submission has been completed, the final signed documents are returned.
 
 ```go
-ds := docuseal.NewClient("API_KEY", docuseal.WithBaseURL("https://api.docuseal.com"))
+ds := esign.NewClient("API_KEY", esign.WithBaseURL("https://api.esign.thinksys.com"))
 
 submission, err := ds.GetSubmissionDocuments(context.Background(), 1001, nil)
 ```
@@ -200,15 +200,15 @@ submission, err := ds.GetSubmissionDocuments(context.Background(), 1001, nil)
 
 ### Create a submission
 
-This API endpoint allows you to create signature requests (submissions) for a document template and send them to the specified submitters (signers).<br><b>Related Guides</b><br><a href="https://www.docuseal.com/guides/send-documents-for-signature-via-api" class="link">Send documents for signature via API</a><br><a href="https://www.docuseal.com/guides/pre-fill-pdf-document-form-fields-with-api" class="link">Pre-fill PDF document form fields with API</a>
+This API endpoint allows you to create signature requests (submissions) for a document template and send them to the specified submitters (signers).<br><b>Related Guides</b><br><a href="#
 
 ```go
-ds := docuseal.NewClient("API_KEY", docuseal.WithBaseURL("https://api.docuseal.com"))
+ds := esign.NewClient("API_KEY", esign.WithBaseURL("https://api.esign.thinksys.com"))
 
-submission, err := ds.CreateSubmission(context.Background(), &docuseal.CreateSubmissionParams{
+submission, err := ds.CreateSubmission(context.Background(), &esign.CreateSubmissionParams{
 	TemplateID: 1000001,
-	SendEmail: docuseal.Bool(true),
-	Submitters: []*docuseal.CreateSubmissionSubmitterParams{
+	SendEmail: esign.Bool(true),
+	Submitters: []*esign.CreateSubmissionSubmitterParams{
 		{
 			Role: "First Party",
 			Email: "john.doe@example.com",
@@ -243,7 +243,7 @@ submission, err := ds.CreateSubmission(context.Background(), &docuseal.CreateSub
           "properties": {
             "template_id": {
               "type": "integer",
-              "description": "The unique identifier of the template. Document template forms can be created via the Web UI, <a href=\"https://www.docuseal.com/guides/use-embedded-text-field-tags-in-the-pdf-to-create-a-fillable-form\" class=\"link\">PDF and DOCX API</a>, or <a href=\"https://www.docuseal.com/guides/create-pdf-document-fillable-form-with-html-api\" class=\"link\">HTML API</a>.",
+              "description": "The unique identifier of the template. Document template forms can be created via the Web UI, <a href=\"#
               "examples": [
                 1000001
               ]
@@ -667,22 +667,22 @@ submission, err := ds.CreateSubmission(context.Background(), &docuseal.CreateSub
 
 ### Create a submission from PDF
 
-The API endpoint provides the functionality to create one-off submission request from a PDF. Use <code>{{Field Name;role=Signer1;type=date}}</code> text tags to define fillable fields in the document. See <a href="https://www.docuseal.com/examples/fieldtags.pdf" target="_blank" class="link font-bold">https://www.docuseal.com/examples/fieldtags.pdf</a> for more text tag formats. Or specify the exact pixel coordinates of the document fields using `fields` param.<br><b>Related Guides</b><br><a href="https://www.docuseal.com/guides/use-embedded-text-field-tags-in-the-pdf-to-create-a-fillable-form" class="link">Use embedded text field tags to create a fillable form</a>
+The API endpoint provides the functionality to create one-off submission request from a PDF. Use <code>{{Field Name;role=Signer1;type=date}}</code> text tags to define fillable fields in the document. See <a href="#
 
 
 ```go
-ds := docuseal.NewClient("API_KEY", docuseal.WithBaseURL("https://api.docuseal.com"))
+ds := esign.NewClient("API_KEY", esign.WithBaseURL("https://api.esign.thinksys.com"))
 
-submission, err := ds.CreateSubmissionFromPdf(context.Background(), &docuseal.CreateSubmissionFromPdfParams{
+submission, err := ds.CreateSubmissionFromPdf(context.Background(), &esign.CreateSubmissionFromPdfParams{
 	Name: "Test Submission Document",
-	Documents: []*docuseal.CreateSubmissionFromPdfDocumentParams{
+	Documents: []*esign.CreateSubmissionFromPdfDocumentParams{
 		{
 			Name: "string",
 			File: "base64",
-			Fields: []*docuseal.CreateSubmissionDocumentFieldParams{
+			Fields: []*esign.CreateSubmissionDocumentFieldParams{
 				{
 					Name: "string",
-					Areas: []*docuseal.CreateSubmissionDocumentFieldAreaParams{
+					Areas: []*esign.CreateSubmissionDocumentFieldAreaParams{
 						{
 							X: 0,
 							Y: 0,
@@ -695,7 +695,7 @@ submission, err := ds.CreateSubmissionFromPdf(context.Background(), &docuseal.Cr
 			},
 		},
 	},
-	Submitters: []*docuseal.CreateSubmissionSubmitterParams{
+	Submitters: []*esign.CreateSubmissionSubmitterParams{
 		{
 			Role: "First Party",
 			Email: "john.doe@example.com",
@@ -1307,21 +1307,21 @@ submission, err := ds.CreateSubmissionFromPdf(context.Background(), &docuseal.Cr
 
 ### Create a submission from DOCX
 
-The API endpoint provides functionality to create a one-off submission request from a DOCX file with dynamic content variables. Use <code>[[variable_name]]</code> text tags to define dynamic content variables in the document. See <a href="https://www.docuseal.com/examples/demo_template.docx" target="_blank" class="link font-bold">https://www.docuseal.com/examples/demo_template.docx</a> for the specific text variable syntax, including dynamic content tables and lists. You can also use the <code>{{signature}}</code> field syntax to define fillable fields, as in a PDF.<br><b>Related Guides</b><br><a href="https://www.docuseal.com/guides/use-dynamic-content-variables-in-docx-to-create-personalized-documents" class="link">Use dynamic content variables in DOCX to create personalized documents</a>
+The API endpoint provides functionality to create a one-off submission request from a DOCX file with dynamic content variables. Use <code>[[variable_name]]</code> text tags to define dynamic content variables in the document. See <a href="#
 
 ```go
-ds := docuseal.NewClient("API_KEY", docuseal.WithBaseURL("https://api.docuseal.com"))
+ds := esign.NewClient("API_KEY", esign.WithBaseURL("https://api.esign.thinksys.com"))
 
-submission, err := ds.CreateSubmissionFromDocx(context.Background(), &docuseal.CreateSubmissionFromDocxParams{
+submission, err := ds.CreateSubmissionFromDocx(context.Background(), &esign.CreateSubmissionFromDocxParams{
 	Name: "Test Submission Document",
 	Variables: map[string]any{"variable_name": "value"},
-	Documents: []*docuseal.CreateSubmissionFromDocxDocumentParams{
+	Documents: []*esign.CreateSubmissionFromDocxDocumentParams{
 		{
 			Name: "string",
 			File: "base64",
 		},
 	},
-	Submitters: []*docuseal.CreateSubmissionSubmitterParams{
+	Submitters: []*esign.CreateSubmissionSubmitterParams{
 		{
 			Role: "First Party",
 			Email: "john.doe@example.com",
@@ -1827,14 +1827,14 @@ submission, err := ds.CreateSubmissionFromDocx(context.Background(), &docuseal.C
 
 ### Create a submission from HTML
 
-This API endpoint allows you to create a one-off submission request document using the provided HTML content, with special field tags rendered as a fillable and signable form.<br><b>Related Guides</b><br><a href="https://www.docuseal.com/guides/create-pdf-document-fillable-form-with-html-api" class="link">Create PDF document fillable form with HTML</a>
+This API endpoint allows you to create a one-off submission request document using the provided HTML content, with special field tags rendered as a fillable and signable form.<br><b>Related Guides</b><br><a href="#
 
 ```go
-ds := docuseal.NewClient("API_KEY", docuseal.WithBaseURL("https://api.docuseal.com"))
+ds := esign.NewClient("API_KEY", esign.WithBaseURL("https://api.esign.thinksys.com"))
 
-submission, err := ds.CreateSubmissionFromHtml(context.Background(), &docuseal.CreateSubmissionFromHtmlParams{
+submission, err := ds.CreateSubmissionFromHtml(context.Background(), &esign.CreateSubmissionFromHtmlParams{
 	Name: "Test Submission Document",
-	Documents: []*docuseal.CreateSubmissionFromHtmlDocumentParams{
+	Documents: []*esign.CreateSubmissionFromHtmlDocumentParams{
 		{
 			Name: "Test Document",
 			Html: `<p>Lorem Ipsum is simply dummy text of the
@@ -1848,7 +1848,7 @@ and typesetting industry</p>
 `,
 		},
 	},
-	Submitters: []*docuseal.CreateSubmissionSubmitterParams{
+	Submitters: []*esign.CreateSubmissionSubmitterParams{
 		{
 			Role: "First Party",
 			Email: "john.doe@example.com",
@@ -2373,12 +2373,12 @@ and typesetting industry</p>
 The API endpoint allows you to update a submission: change its name, expiration date, and archive or unarchive it.
 
 ```go
-ds := docuseal.NewClient("API_KEY", docuseal.WithBaseURL("https://api.docuseal.com"))
+ds := esign.NewClient("API_KEY", esign.WithBaseURL("https://api.esign.thinksys.com"))
 
-submission, err := ds.UpdateSubmission(context.Background(), 1001, &docuseal.UpdateSubmissionParams{
+submission, err := ds.UpdateSubmission(context.Background(), 1001, &esign.UpdateSubmissionParams{
 	Name: "New Submission Name",
 	ExpireAt: "2024-09-01 12:00:00 UTC",
-	Archived: docuseal.Bool(true),
+	Archived: esign.Bool(true),
 })
 ```
 
@@ -2446,7 +2446,7 @@ submission, err := ds.UpdateSubmission(context.Background(), 1001, &docuseal.Upd
 The API endpoint allows you to archive a submission.
 
 ```go
-ds := docuseal.NewClient("API_KEY", docuseal.WithBaseURL("https://api.docuseal.com"))
+ds := esign.NewClient("API_KEY", esign.WithBaseURL("https://api.esign.thinksys.com"))
 
 _, err := ds.ArchiveSubmission(context.Background(), 1001)
 ```
@@ -2483,9 +2483,9 @@ _, err := ds.ArchiveSubmission(context.Background(), 1001)
 The API endpoint provides the ability to retrieve a list of submitters.
 
 ```go
-ds := docuseal.NewClient("API_KEY", docuseal.WithBaseURL("https://api.docuseal.com"))
+ds := esign.NewClient("API_KEY", esign.WithBaseURL("https://api.esign.thinksys.com"))
 
-submitters, err := ds.GetSubmitters(context.Background(), &docuseal.GetSubmittersParams{Limit: docuseal.Int(10)})
+submitters, err := ds.GetSubmitters(context.Background(), &esign.GetSubmittersParams{Limit: esign.Int(10)})
 ```
 
 ```json
@@ -2596,7 +2596,7 @@ submitters, err := ds.GetSubmitters(context.Background(), &docuseal.GetSubmitter
 The API endpoint provides functionality to retrieve information about a submitter, along with the submitter documents and field values.
 
 ```go
-ds := docuseal.NewClient("API_KEY", docuseal.WithBaseURL("https://api.docuseal.com"))
+ds := esign.NewClient("API_KEY", esign.WithBaseURL("https://api.esign.thinksys.com"))
 
 submitter, err := ds.GetSubmitter(context.Background(), 500001)
 ```
@@ -2630,14 +2630,14 @@ submitter, err := ds.GetSubmitter(context.Background(), 500001)
 
 ### Update a submitter
 
-The API endpoint allows you to update submitter details, pre-fill or update field values and re-send emails.<br><b>Related Guides</b><br><a href="https://www.docuseal.com/guides/pre-fill-pdf-document-form-fields-with-api#automatically-sign-documents-via-api" class="link">Automatically sign documents via API</a>
+The API endpoint allows you to update submitter details, pre-fill or update field values and re-send emails.<br><b>Related Guides</b><br><a href="#
 
 ```go
-ds := docuseal.NewClient("API_KEY", docuseal.WithBaseURL("https://api.docuseal.com"))
+ds := esign.NewClient("API_KEY", esign.WithBaseURL("https://api.esign.thinksys.com"))
 
-submitter, err := ds.UpdateSubmitter(context.Background(), 500001, &docuseal.UpdateSubmitterParams{
+submitter, err := ds.UpdateSubmitter(context.Background(), 500001, &esign.UpdateSubmitterParams{
 	Email: "john.doe@example.com",
-	Fields: []*docuseal.UpdateSubmitterFieldParams{
+	Fields: []*esign.UpdateSubmitterFieldParams{
 		{
 			Name: "First Name",
 			Value: "Acme",
@@ -2998,9 +2998,9 @@ submitter, err := ds.UpdateSubmitter(context.Background(), 500001, &docuseal.Upd
 The API endpoint provides the ability to retrieve a list of available document templates.
 
 ```go
-ds := docuseal.NewClient("API_KEY", docuseal.WithBaseURL("https://api.docuseal.com"))
+ds := esign.NewClient("API_KEY", esign.WithBaseURL("https://api.esign.thinksys.com"))
 
-templates, err := ds.GetTemplates(context.Background(), &docuseal.GetTemplatesParams{Limit: docuseal.Int(10)})
+templates, err := ds.GetTemplates(context.Background(), &esign.GetTemplatesParams{Limit: esign.Int(10)})
 ```
 
 ```json
@@ -3107,7 +3107,7 @@ templates, err := ds.GetTemplates(context.Background(), &docuseal.GetTemplatesPa
 The API endpoint provides the functionality to retrieve information about a document template.
 
 ```go
-ds := docuseal.NewClient("API_KEY", docuseal.WithBaseURL("https://api.docuseal.com"))
+ds := esign.NewClient("API_KEY", esign.WithBaseURL("https://api.esign.thinksys.com"))
 
 template, err := ds.GetTemplate(context.Background(), 1000001)
 ```
@@ -3141,22 +3141,22 @@ template, err := ds.GetTemplate(context.Background(), 1000001)
 
 ### Create a template from PDF
 
-The API endpoint provides the functionality to create a fillable document template for a PDF file. Use <code>{{Field Name;role=Signer1;type=date}}</code> text tags to define fillable fields in the document. See <a href="https://www.docuseal.com/examples/fieldtags.pdf" target="_blank" class="link font-bold">https://www.docuseal.com/examples/fieldtags.pdf</a> for more text tag formats. Or specify the exact pixel coordinates of the document fields using `fields` param.<br><b>Related Guides</b><br><a href="https://www.docuseal.com/guides/use-embedded-text-field-tags-in-the-pdf-to-create-a-fillable-form" class="link">Use embedded text field tags to create a fillable form</a>
+The API endpoint provides the functionality to create a fillable document template for a PDF file. Use <code>{{Field Name;role=Signer1;type=date}}</code> text tags to define fillable fields in the document. See <a href="#
 
 
 ```go
-ds := docuseal.NewClient("API_KEY", docuseal.WithBaseURL("https://api.docuseal.com"))
+ds := esign.NewClient("API_KEY", esign.WithBaseURL("https://api.esign.thinksys.com"))
 
-template, err := ds.CreateTemplateFromPdf(context.Background(), &docuseal.CreateTemplateFromPdfParams{
+template, err := ds.CreateTemplateFromPdf(context.Background(), &esign.CreateTemplateFromPdfParams{
 	Name: "Test PDF",
-	Documents: []*docuseal.CreateTemplateFromPdfDocumentParams{
+	Documents: []*esign.CreateTemplateFromPdfDocumentParams{
 		{
 			Name: "string",
 			File: "base64",
-			Fields: []*docuseal.CreateTemplateDocumentFieldParams{
+			Fields: []*esign.CreateTemplateDocumentFieldParams{
 				{
 					Name: "string",
-					Areas: []*docuseal.CreateTemplateDocumentFieldAreaParams{
+					Areas: []*esign.CreateTemplateDocumentFieldAreaParams{
 						{
 							X: 0,
 							Y: 0,
@@ -3535,15 +3535,15 @@ template, err := ds.CreateTemplateFromPdf(context.Background(), &docuseal.Create
 
 ### Create a template from DOCX
 
-The API endpoint provides the functionality to create a fillable document template for an existing Microsoft Word document. Use <code>{{Field Name;role=Signer1;type=date}}</code> text tags to define fillable fields in the document. See <a href="https://www.docuseal.com/examples/fieldtags.docx" target="_blank" class="link font-bold" >https://www.docuseal.com/examples/fieldtags.docx</a> for more text tag formats. Or specify the exact pixel coordinates of the document fields using `fields` param.<br><b>Related Guides</b><br><a href="https://www.docuseal.com/guides/use-embedded-text-field-tags-in-the-pdf-to-create-a-fillable-form" class="link">Use embedded text field tags to create a fillable form</a>
+The API endpoint provides the functionality to create a fillable document template for an existing Microsoft Word document. Use <code>{{Field Name;role=Signer1;type=date}}</code> text tags to define fillable fields in the document. See <a href="#
 
 
 ```go
-ds := docuseal.NewClient("API_KEY", docuseal.WithBaseURL("https://api.docuseal.com"))
+ds := esign.NewClient("API_KEY", esign.WithBaseURL("https://api.esign.thinksys.com"))
 
-template, err := ds.CreateTemplateFromDocx(context.Background(), &docuseal.CreateTemplateFromDocxParams{
+template, err := ds.CreateTemplateFromDocx(context.Background(), &esign.CreateTemplateFromDocxParams{
 	Name: "Test DOCX",
-	Documents: []*docuseal.CreateTemplateFromDocxDocumentParams{
+	Documents: []*esign.CreateTemplateFromDocxDocumentParams{
 		{
 			Name: "string",
 			File: "base64",
@@ -3910,12 +3910,12 @@ template, err := ds.CreateTemplateFromDocx(context.Background(), &docuseal.Creat
 
 ### Create a template from HTML
 
-The API endpoint provides the functionality to seamlessly generate a PDF document template by utilizing the provided HTML content while incorporating pre-defined fields.<br><b>Related Guides</b><br><a href="https://www.docuseal.com/guides/create-pdf-document-fillable-form-with-html-api" class="link">Create PDF document fillable form with HTML</a>
+The API endpoint provides the functionality to seamlessly generate a PDF document template by utilizing the provided HTML content while incorporating pre-defined fields.<br><b>Related Guides</b><br><a href="#
 
 ```go
-ds := docuseal.NewClient("API_KEY", docuseal.WithBaseURL("https://api.docuseal.com"))
+ds := esign.NewClient("API_KEY", esign.WithBaseURL("https://api.esign.thinksys.com"))
 
-template, err := ds.CreateTemplateFromHtml(context.Background(), &docuseal.CreateTemplateFromHtmlParams{
+template, err := ds.CreateTemplateFromHtml(context.Background(), &esign.CreateTemplateFromHtmlParams{
 	Html: `<p>Lorem Ipsum is simply dummy text of the
 <text-field
   name="Industry"
@@ -4048,9 +4048,9 @@ and typesetting industry</p>
 The API endpoint allows you to clone an existing template into a new template.
 
 ```go
-ds := docuseal.NewClient("API_KEY", docuseal.WithBaseURL("https://api.docuseal.com"))
+ds := esign.NewClient("API_KEY", esign.WithBaseURL("https://api.esign.thinksys.com"))
 
-template, err := ds.CloneTemplate(context.Background(), 1000001, &docuseal.CloneTemplateParams{
+template, err := ds.CloneTemplate(context.Background(), 1000001, &esign.CloneTemplateParams{
 	Name: "Cloned Template",
 })
 ```
@@ -4114,9 +4114,9 @@ template, err := ds.CloneTemplate(context.Background(), 1000001, &docuseal.Clone
 The API endpoint allows you to merge multiple templates with documents and fields into a new combined template.
 
 ```go
-ds := docuseal.NewClient("API_KEY", docuseal.WithBaseURL("https://api.docuseal.com"))
+ds := esign.NewClient("API_KEY", esign.WithBaseURL("https://api.esign.thinksys.com"))
 
-template, err := ds.MergeTemplate(context.Background(), &docuseal.MergeTemplateParams{
+template, err := ds.MergeTemplate(context.Background(), &esign.MergeTemplateParams{
 	TemplateIDs: []int{321, 432},
 	Name: "Merged Template",
 })
@@ -4204,9 +4204,9 @@ template, err := ds.MergeTemplate(context.Background(), &docuseal.MergeTemplateP
 The API endpoint provides the functionality to move a document template to a different folder and update the name of the template.
 
 ```go
-ds := docuseal.NewClient("API_KEY", docuseal.WithBaseURL("https://api.docuseal.com"))
+ds := esign.NewClient("API_KEY", esign.WithBaseURL("https://api.esign.thinksys.com"))
 
-template, err := ds.UpdateTemplate(context.Background(), 1000001, &docuseal.UpdateTemplateParams{
+template, err := ds.UpdateTemplate(context.Background(), 1000001, &esign.UpdateTemplateParams{
 	Name: "New Document Name",
 	FolderName: "New Folder",
 })
@@ -4291,10 +4291,10 @@ template, err := ds.UpdateTemplate(context.Background(), 1000001, &docuseal.Upda
 The API endpoint allows you to add, remove or replace documents in the template with provided PDF/DOCX file or HTML content.
 
 ```go
-ds := docuseal.NewClient("API_KEY", docuseal.WithBaseURL("https://api.docuseal.com"))
+ds := esign.NewClient("API_KEY", esign.WithBaseURL("https://api.esign.thinksys.com"))
 
-template, err := ds.UpdateTemplateDocuments(context.Background(), 1000001, &docuseal.UpdateTemplateDocumentsParams{
-	Documents: []*docuseal.UpdateTemplateDocumentsDocumentParams{
+template, err := ds.UpdateTemplateDocuments(context.Background(), 1000001, &esign.UpdateTemplateDocumentsParams{
+	Documents: []*esign.UpdateTemplateDocumentsDocumentParams{
 		{
 			File: "string",
 		},
@@ -4393,7 +4393,7 @@ template, err := ds.UpdateTemplateDocuments(context.Background(), 1000001, &docu
 The API endpoint allows you to archive a document template.
 
 ```go
-ds := docuseal.NewClient("API_KEY", docuseal.WithBaseURL("https://api.docuseal.com"))
+ds := esign.NewClient("API_KEY", esign.WithBaseURL("https://api.esign.thinksys.com"))
 
 _, err := ds.ArchiveTemplate(context.Background(), 1000001)
 ```

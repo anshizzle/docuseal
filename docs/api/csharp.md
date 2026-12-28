@@ -3,7 +3,7 @@
 The API endpoint provides the ability to retrieve a list of available submissions.
 
 ```csharp
-var client = new DocusealClient("API_KEY", "https://api.docuseal.com");
+var client = new DocusealClient("API_KEY", "https://api.esign.thinksys.com");
 
 var submissions = await client.GetSubmissionsAsync(new GetSubmissionsParams { Limit = 10 });
 ```
@@ -118,7 +118,7 @@ var submissions = await client.GetSubmissionsAsync(new GetSubmissionsParams { Li
 The API endpoint provides the functionality to retrieve information about a submission.
 
 ```csharp
-var client = new DocusealClient("API_KEY", "https://api.docuseal.com");
+var client = new DocusealClient("API_KEY", "https://api.esign.thinksys.com");
 
 var submission = await client.GetSubmissionAsync(1001);
 ```
@@ -155,7 +155,7 @@ var submission = await client.GetSubmissionAsync(1001);
 This endpoint returns a list of partially filled documents for a submission. If the submission has been completed, the final signed documents are returned.
 
 ```csharp
-var client = new DocusealClient("API_KEY", "https://api.docuseal.com");
+var client = new DocusealClient("API_KEY", "https://api.esign.thinksys.com");
 
 var submission = await client.GetSubmissionDocumentsAsync(1001);
 ```
@@ -200,10 +200,10 @@ var submission = await client.GetSubmissionDocumentsAsync(1001);
 
 ### Create a submission
 
-This API endpoint allows you to create signature requests (submissions) for a document template and send them to the specified submitters (signers).<br><b>Related Guides</b><br><a href="https://www.docuseal.com/guides/send-documents-for-signature-via-api" class="link">Send documents for signature via API</a><br><a href="https://www.docuseal.com/guides/pre-fill-pdf-document-form-fields-with-api" class="link">Pre-fill PDF document form fields with API</a>
+This API endpoint allows you to create signature requests (submissions) for a document template and send them to the specified submitters (signers).<br><b>Related Guides</b><br><a href="#
 
 ```csharp
-var client = new DocusealClient("API_KEY", "https://api.docuseal.com");
+var client = new DocusealClient("API_KEY", "https://api.esign.thinksys.com");
 
 var submission = await client.CreateSubmissionAsync(new CreateSubmissionParams
 {
@@ -245,7 +245,7 @@ var submission = await client.CreateSubmissionAsync(new CreateSubmissionParams
           "properties": {
             "template_id": {
               "type": "integer",
-              "description": "The unique identifier of the template. Document template forms can be created via the Web UI, <a href=\"https://www.docuseal.com/guides/use-embedded-text-field-tags-in-the-pdf-to-create-a-fillable-form\" class=\"link\">PDF and DOCX API</a>, or <a href=\"https://www.docuseal.com/guides/create-pdf-document-fillable-form-with-html-api\" class=\"link\">HTML API</a>.",
+              "description": "The unique identifier of the template. Document template forms can be created via the Web UI, <a href=\"#
               "examples": [
                 1000001
               ]
@@ -669,11 +669,11 @@ var submission = await client.CreateSubmissionAsync(new CreateSubmissionParams
 
 ### Create a submission from PDF
 
-The API endpoint provides the functionality to create one-off submission request from a PDF. Use <code>{{Field Name;role=Signer1;type=date}}</code> text tags to define fillable fields in the document. See <a href="https://www.docuseal.com/examples/fieldtags.pdf" target="_blank" class="link font-bold">https://www.docuseal.com/examples/fieldtags.pdf</a> for more text tag formats. Or specify the exact pixel coordinates of the document fields using `fields` param.<br><b>Related Guides</b><br><a href="https://www.docuseal.com/guides/use-embedded-text-field-tags-in-the-pdf-to-create-a-fillable-form" class="link">Use embedded text field tags to create a fillable form</a>
+The API endpoint provides the functionality to create one-off submission request from a PDF. Use <code>{{Field Name;role=Signer1;type=date}}</code> text tags to define fillable fields in the document. See <a href="#
 
 
 ```csharp
-var client = new DocusealClient("API_KEY", "https://api.docuseal.com");
+var client = new DocusealClient("API_KEY", "https://api.esign.thinksys.com");
 
 var submission = await client.CreateSubmissionFromPdfAsync(new CreateSubmissionFromPdfParams
 {
@@ -1314,10 +1314,10 @@ var submission = await client.CreateSubmissionFromPdfAsync(new CreateSubmissionF
 
 ### Create a submission from DOCX
 
-The API endpoint provides functionality to create a one-off submission request from a DOCX file with dynamic content variables. Use <code>[[variable_name]]</code> text tags to define dynamic content variables in the document. See <a href="https://www.docuseal.com/examples/demo_template.docx" target="_blank" class="link font-bold">https://www.docuseal.com/examples/demo_template.docx</a> for the specific text variable syntax, including dynamic content tables and lists. You can also use the <code>{{signature}}</code> field syntax to define fillable fields, as in a PDF.<br><b>Related Guides</b><br><a href="https://www.docuseal.com/guides/use-dynamic-content-variables-in-docx-to-create-personalized-documents" class="link">Use dynamic content variables in DOCX to create personalized documents</a>
+The API endpoint provides functionality to create a one-off submission request from a DOCX file with dynamic content variables. Use <code>[[variable_name]]</code> text tags to define dynamic content variables in the document. See <a href="#
 
 ```csharp
-var client = new DocusealClient("API_KEY", "https://api.docuseal.com");
+var client = new DocusealClient("API_KEY", "https://api.esign.thinksys.com");
 
 var submission = await client.CreateSubmissionFromDocxAsync(new CreateSubmissionFromDocxParams
 {
@@ -1837,10 +1837,10 @@ var submission = await client.CreateSubmissionFromDocxAsync(new CreateSubmission
 
 ### Create a submission from HTML
 
-This API endpoint allows you to create a one-off submission request document using the provided HTML content, with special field tags rendered as a fillable and signable form.<br><b>Related Guides</b><br><a href="https://www.docuseal.com/guides/create-pdf-document-fillable-form-with-html-api" class="link">Create PDF document fillable form with HTML</a>
+This API endpoint allows you to create a one-off submission request document using the provided HTML content, with special field tags rendered as a fillable and signable form.<br><b>Related Guides</b><br><a href="#
 
 ```csharp
-var client = new DocusealClient("API_KEY", "https://api.docuseal.com");
+var client = new DocusealClient("API_KEY", "https://api.esign.thinksys.com");
 
 var submission = await client.CreateSubmissionFromHtmlAsync(new CreateSubmissionFromHtmlParams
 {
@@ -2387,7 +2387,7 @@ and typesetting industry</p>
 The API endpoint allows you to update a submission: change its name, expiration date, and archive or unarchive it.
 
 ```csharp
-var client = new DocusealClient("API_KEY", "https://api.docuseal.com");
+var client = new DocusealClient("API_KEY", "https://api.esign.thinksys.com");
 
 var submission = await client.UpdateSubmissionAsync(1001, new UpdateSubmissionParams
 {
@@ -2461,7 +2461,7 @@ var submission = await client.UpdateSubmissionAsync(1001, new UpdateSubmissionPa
 The API endpoint allows you to archive a submission.
 
 ```csharp
-var client = new DocusealClient("API_KEY", "https://api.docuseal.com");
+var client = new DocusealClient("API_KEY", "https://api.esign.thinksys.com");
 
 await client.ArchiveSubmissionAsync(1001);
 ```
@@ -2498,7 +2498,7 @@ await client.ArchiveSubmissionAsync(1001);
 The API endpoint provides the ability to retrieve a list of submitters.
 
 ```csharp
-var client = new DocusealClient("API_KEY", "https://api.docuseal.com");
+var client = new DocusealClient("API_KEY", "https://api.esign.thinksys.com");
 
 var submitters = await client.GetSubmittersAsync(new GetSubmittersParams { Limit = 10 });
 ```
@@ -2611,7 +2611,7 @@ var submitters = await client.GetSubmittersAsync(new GetSubmittersParams { Limit
 The API endpoint provides functionality to retrieve information about a submitter, along with the submitter documents and field values.
 
 ```csharp
-var client = new DocusealClient("API_KEY", "https://api.docuseal.com");
+var client = new DocusealClient("API_KEY", "https://api.esign.thinksys.com");
 
 var submitter = await client.GetSubmitterAsync(500001);
 ```
@@ -2645,10 +2645,10 @@ var submitter = await client.GetSubmitterAsync(500001);
 
 ### Update a submitter
 
-The API endpoint allows you to update submitter details, pre-fill or update field values and re-send emails.<br><b>Related Guides</b><br><a href="https://www.docuseal.com/guides/pre-fill-pdf-document-form-fields-with-api#automatically-sign-documents-via-api" class="link">Automatically sign documents via API</a>
+The API endpoint allows you to update submitter details, pre-fill or update field values and re-send emails.<br><b>Related Guides</b><br><a href="#
 
 ```csharp
-var client = new DocusealClient("API_KEY", "https://api.docuseal.com");
+var client = new DocusealClient("API_KEY", "https://api.esign.thinksys.com");
 
 var submitter = await client.UpdateSubmitterAsync(500001, new UpdateSubmitterParams
 {
@@ -3015,7 +3015,7 @@ var submitter = await client.UpdateSubmitterAsync(500001, new UpdateSubmitterPar
 The API endpoint provides the ability to retrieve a list of available document templates.
 
 ```csharp
-var client = new DocusealClient("API_KEY", "https://api.docuseal.com");
+var client = new DocusealClient("API_KEY", "https://api.esign.thinksys.com");
 
 var templates = await client.GetTemplatesAsync(new GetTemplatesParams { Limit = 10 });
 ```
@@ -3124,7 +3124,7 @@ var templates = await client.GetTemplatesAsync(new GetTemplatesParams { Limit = 
 The API endpoint provides the functionality to retrieve information about a document template.
 
 ```csharp
-var client = new DocusealClient("API_KEY", "https://api.docuseal.com");
+var client = new DocusealClient("API_KEY", "https://api.esign.thinksys.com");
 
 var template = await client.GetTemplateAsync(1000001);
 ```
@@ -3158,11 +3158,11 @@ var template = await client.GetTemplateAsync(1000001);
 
 ### Create a template from PDF
 
-The API endpoint provides the functionality to create a fillable document template for a PDF file. Use <code>{{Field Name;role=Signer1;type=date}}</code> text tags to define fillable fields in the document. See <a href="https://www.docuseal.com/examples/fieldtags.pdf" target="_blank" class="link font-bold">https://www.docuseal.com/examples/fieldtags.pdf</a> for more text tag formats. Or specify the exact pixel coordinates of the document fields using `fields` param.<br><b>Related Guides</b><br><a href="https://www.docuseal.com/guides/use-embedded-text-field-tags-in-the-pdf-to-create-a-fillable-form" class="link">Use embedded text field tags to create a fillable form</a>
+The API endpoint provides the functionality to create a fillable document template for a PDF file. Use <code>{{Field Name;role=Signer1;type=date}}</code> text tags to define fillable fields in the document. See <a href="#
 
 
 ```csharp
-var client = new DocusealClient("API_KEY", "https://api.docuseal.com");
+var client = new DocusealClient("API_KEY", "https://api.esign.thinksys.com");
 
 var template = await client.CreateTemplateFromPdfAsync(new CreateTemplateFromPdfParams
 {
@@ -3556,11 +3556,11 @@ var template = await client.CreateTemplateFromPdfAsync(new CreateTemplateFromPdf
 
 ### Create a template from DOCX
 
-The API endpoint provides the functionality to create a fillable document template for an existing Microsoft Word document. Use <code>{{Field Name;role=Signer1;type=date}}</code> text tags to define fillable fields in the document. See <a href="https://www.docuseal.com/examples/fieldtags.docx" target="_blank" class="link font-bold" >https://www.docuseal.com/examples/fieldtags.docx</a> for more text tag formats. Or specify the exact pixel coordinates of the document fields using `fields` param.<br><b>Related Guides</b><br><a href="https://www.docuseal.com/guides/use-embedded-text-field-tags-in-the-pdf-to-create-a-fillable-form" class="link">Use embedded text field tags to create a fillable form</a>
+The API endpoint provides the functionality to create a fillable document template for an existing Microsoft Word document. Use <code>{{Field Name;role=Signer1;type=date}}</code> text tags to define fillable fields in the document. See <a href="#
 
 
 ```csharp
-var client = new DocusealClient("API_KEY", "https://api.docuseal.com");
+var client = new DocusealClient("API_KEY", "https://api.esign.thinksys.com");
 
 var template = await client.CreateTemplateFromDocxAsync(new CreateTemplateFromDocxParams
 {
@@ -3933,10 +3933,10 @@ var template = await client.CreateTemplateFromDocxAsync(new CreateTemplateFromDo
 
 ### Create a template from HTML
 
-The API endpoint provides the functionality to seamlessly generate a PDF document template by utilizing the provided HTML content while incorporating pre-defined fields.<br><b>Related Guides</b><br><a href="https://www.docuseal.com/guides/create-pdf-document-fillable-form-with-html-api" class="link">Create PDF document fillable form with HTML</a>
+The API endpoint provides the functionality to seamlessly generate a PDF document template by utilizing the provided HTML content while incorporating pre-defined fields.<br><b>Related Guides</b><br><a href="#
 
 ```csharp
-var client = new DocusealClient("API_KEY", "https://api.docuseal.com");
+var client = new DocusealClient("API_KEY", "https://api.esign.thinksys.com");
 
 var template = await client.CreateTemplateFromHtmlAsync(new CreateTemplateFromHtmlParams
 {
@@ -4073,7 +4073,7 @@ and typesetting industry</p>
 The API endpoint allows you to clone an existing template into a new template.
 
 ```csharp
-var client = new DocusealClient("API_KEY", "https://api.docuseal.com");
+var client = new DocusealClient("API_KEY", "https://api.esign.thinksys.com");
 
 var template = await client.CloneTemplateAsync(1000001, new CloneTemplateParams
 {
@@ -4140,7 +4140,7 @@ var template = await client.CloneTemplateAsync(1000001, new CloneTemplateParams
 The API endpoint allows you to merge multiple templates with documents and fields into a new combined template.
 
 ```csharp
-var client = new DocusealClient("API_KEY", "https://api.docuseal.com");
+var client = new DocusealClient("API_KEY", "https://api.esign.thinksys.com");
 
 var template = await client.MergeTemplateAsync(new MergeTemplateParams
 {
@@ -4231,7 +4231,7 @@ var template = await client.MergeTemplateAsync(new MergeTemplateParams
 The API endpoint provides the functionality to move a document template to a different folder and update the name of the template.
 
 ```csharp
-var client = new DocusealClient("API_KEY", "https://api.docuseal.com");
+var client = new DocusealClient("API_KEY", "https://api.esign.thinksys.com");
 
 var template = await client.UpdateTemplateAsync(1000001, new UpdateTemplateParams
 {
@@ -4319,7 +4319,7 @@ var template = await client.UpdateTemplateAsync(1000001, new UpdateTemplateParam
 The API endpoint allows you to add, remove or replace documents in the template with provided PDF/DOCX file or HTML content.
 
 ```csharp
-var client = new DocusealClient("API_KEY", "https://api.docuseal.com");
+var client = new DocusealClient("API_KEY", "https://api.esign.thinksys.com");
 
 var template = await client.UpdateTemplateDocumentsAsync(1000001, new UpdateTemplateDocumentsParams
 {
@@ -4423,7 +4423,7 @@ var template = await client.UpdateTemplateDocumentsAsync(1000001, new UpdateTemp
 The API endpoint allows you to archive a document template.
 
 ```csharp
-var client = new DocusealClient("API_KEY", "https://api.docuseal.com");
+var client = new DocusealClient("API_KEY", "https://api.esign.thinksys.com");
 
 await client.ArchiveTemplateAsync(1000001);
 ```

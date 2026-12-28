@@ -3,16 +3,16 @@
 ### Example Code
 
 ```javascript
-<script src="https://docuseal.com/js/builder.js"></script>
+<script src="https://esign.thinksys.com/js/builder.js"></script>
 
-<docuseal-builder
+<esign-builder
   data-token="<%= JWT.encode({
     user_email: '{{admin_user_email}}',
     integration_email: '{{signer_email}}',
     name: 'Integration W-9 Test Form',
     document_urls: ['https://www.irs.gov/pub/irs-pdf/fw9.pdf'],
   }, '{{api_key}}') %>">
-</docuseal-builder>
+</esign-builder>
 
 ```
 
@@ -29,12 +29,12 @@
       "user_email": {
         "type": "string",
         "required": true,
-        "description": "Email of the DocuSeal account admin user who owns the API key used to sign the token."
+        "description": "Email of the E-Sign by ThinkSys account admin user who owns the API key used to sign the token."
       },
       "integration_email": {
         "type": "string",
         "required": false,
-        "description": "Email of the user in your application for whom the form builder is embedded (for example, your SaaS user email). It can be any email address and does not need to belong to an existing DocuSeal user.",
+        "description": "Email of the user in your application for whom the form builder is embedded (for example, your SaaS user email). It can be any email address and does not need to belong to an existing E-Sign by ThinkSys user.",
         "example": "customer@company.com"
       },
       "template_id": {
@@ -491,7 +491,7 @@
     "type": "string",
     "required": false,
     "default": "{}",
-    "description": "JSON encoded string that contains i18n keys to replace the default UI text with custom values. See <a href=\"https://github.com/docusealco/docuseal/blob/master/app/javascript/template_builder/i18n.js\" class=\"link\" target=\"_blank\" rel=\"nofollow\">template_builder/i18n.js</a> for available i18n keys."
+    "description": "JSON encoded string that contains i18n keys to replace the default UI text with custom values. See <a href=\"https://github.com/esignco/esign/blob/master/app/javascript/template_builder/i18n.js\" class=\"link\" target=\"_blank\" rel=\"nofollow\">template_builder/i18n.js</a> for available i18n keys."
   },
   "data-language": {
     "type": "string",
@@ -522,31 +522,31 @@
     "type": "event",
     "required": false,
     "description": "Custom event to be triggered on loading the form builder template data.",
-    "example": "document.querySelector('docuseal-builder').addEventListener('load', (e) => e.detail)"
+    "example": "document.querySelector('esign-builder').addEventListener('load', (e) => e.detail)"
   },
   "upload": {
     "type": "event",
     "required": false,
     "description": "Custom event to be triggered on uploading a document to the template.",
-    "example": "document.querySelector('docuseal-builder').addEventListener('upload', (e) => e.detail)"
+    "example": "document.querySelector('esign-builder').addEventListener('upload', (e) => e.detail)"
   },
   "send": {
     "type": "event",
     "required": false,
     "description": "Custom event to be triggered on sending documents for signature to recipients.",
-    "example": "document.querySelector('docuseal-builder').addEventListener('send', (e) => e.detail)"
+    "example": "document.querySelector('esign-builder').addEventListener('send', (e) => e.detail)"
   },
   "change": {
     "type": "event",
     "required": false,
     "description": "Custom event to be triggered every time a change to the template is made.",
-    "example": "document.querySelector('docuseal-builder').addEventListener('change', (e) => e.detail)"
+    "example": "document.querySelector('esign-builder').addEventListener('change', (e) => e.detail)"
   },
   "save": {
     "type": "event",
     "required": false,
     "description": "Custom event to be triggered on saving changes of the template form.",
-    "example": "document.querySelector('docuseal-builder').addEventListener('save', (e) => e.detail)"
+    "example": "document.querySelector('esign-builder').addEventListener('save', (e) => e.detail)"
   }
 }
 ```

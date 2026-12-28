@@ -3,11 +3,11 @@
 The API endpoint provides the ability to retrieve a list of available submissions.
 
 ```typescript
-import docuseal from "@docuseal/api";
+import esign from "@esign/api";
 
-docuseal.configure({ key: "API_KEY", url: "https://api.docuseal.com" });
+esign.configure({ key: "API_KEY", url: "https://api.esign.thinksys.com" });
 
-const { data, pagination } = await docuseal.listSubmissions({ limit: 10 });
+const { data, pagination } = await esign.listSubmissions({ limit: 10 });
 ```
 
 ```json
@@ -120,11 +120,11 @@ const { data, pagination } = await docuseal.listSubmissions({ limit: 10 });
 The API endpoint provides the functionality to retrieve information about a submission.
 
 ```typescript
-import docuseal from "@docuseal/api";
+import esign from "@esign/api";
 
-docuseal.configure({ key: "API_KEY", url: "https://api.docuseal.com" });
+esign.configure({ key: "API_KEY", url: "https://api.esign.thinksys.com" });
 
-const submission = await docuseal.getSubmission(1001);
+const submission = await esign.getSubmission(1001);
 ```
 
 ```json
@@ -159,11 +159,11 @@ const submission = await docuseal.getSubmission(1001);
 This endpoint returns a list of partially filled documents for a submission. If the submission has been completed, the final signed documents are returned.
 
 ```typescript
-import docuseal from "@docuseal/api";
+import esign from "@esign/api";
 
-docuseal.configure({ key: "API_KEY", url: "https://api.docuseal.com" });
+esign.configure({ key: "API_KEY", url: "https://api.esign.thinksys.com" });
 
-const submission = await docuseal.getSubmissionDocuments(1001);
+const submission = await esign.getSubmissionDocuments(1001);
 ```
 
 ```json
@@ -206,14 +206,14 @@ const submission = await docuseal.getSubmissionDocuments(1001);
 
 ### Create a submission
 
-This API endpoint allows you to create signature requests (submissions) for a document template and send them to the specified submitters (signers).<br><b>Related Guides</b><br><a href="https://www.docuseal.com/guides/send-documents-for-signature-via-api" class="link">Send documents for signature via API</a><br><a href="https://www.docuseal.com/guides/pre-fill-pdf-document-form-fields-with-api" class="link">Pre-fill PDF document form fields with API</a>
+This API endpoint allows you to create signature requests (submissions) for a document template and send them to the specified submitters (signers).<br><b>Related Guides</b><br><a href="#
 
 ```typescript
-import docuseal from "@docuseal/api";
+import esign from "@esign/api";
 
-docuseal.configure({ key: "API_KEY", url: "https://api.docuseal.com" });
+esign.configure({ key: "API_KEY", url: "https://api.esign.thinksys.com" });
 
-const submission = await docuseal.createSubmission({
+const submission = await esign.createSubmission({
   template_id: 1000001,
   send_email: true,
   submitters: [
@@ -251,7 +251,7 @@ const submission = await docuseal.createSubmission({
           "properties": {
             "template_id": {
               "type": "integer",
-              "description": "The unique identifier of the template. Document template forms can be created via the Web UI, <a href=\"https://www.docuseal.com/guides/use-embedded-text-field-tags-in-the-pdf-to-create-a-fillable-form\" class=\"link\">PDF and DOCX API</a>, or <a href=\"https://www.docuseal.com/guides/create-pdf-document-fillable-form-with-html-api\" class=\"link\">HTML API</a>.",
+              "description": "The unique identifier of the template. Document template forms can be created via the Web UI, <a href=\"#
               "examples": [
                 1000001
               ]
@@ -675,15 +675,15 @@ const submission = await docuseal.createSubmission({
 
 ### Create a submission from PDF
 
-The API endpoint provides the functionality to create one-off submission request from a PDF. Use <code>{{Field Name;role=Signer1;type=date}}</code> text tags to define fillable fields in the document. See <a href="https://www.docuseal.com/examples/fieldtags.pdf" target="_blank" class="link font-bold">https://www.docuseal.com/examples/fieldtags.pdf</a> for more text tag formats. Or specify the exact pixel coordinates of the document fields using `fields` param.<br><b>Related Guides</b><br><a href="https://www.docuseal.com/guides/use-embedded-text-field-tags-in-the-pdf-to-create-a-fillable-form" class="link">Use embedded text field tags to create a fillable form</a>
+The API endpoint provides the functionality to create one-off submission request from a PDF. Use <code>{{Field Name;role=Signer1;type=date}}</code> text tags to define fillable fields in the document. See <a href="#
 
 
 ```typescript
-import docuseal from "@docuseal/api";
+import esign from "@esign/api";
 
-docuseal.configure({ key: "API_KEY", url: "https://api.docuseal.com" });
+esign.configure({ key: "API_KEY", url: "https://api.esign.thinksys.com" });
 
-const submission = await docuseal.createSubmissionFromPdf({
+const submission = await esign.createSubmissionFromPdf({
   name: "Test Submission Document",
   documents: [
     {
@@ -1317,14 +1317,14 @@ const submission = await docuseal.createSubmissionFromPdf({
 
 ### Create a submission from DOCX
 
-The API endpoint provides functionality to create a one-off submission request from a DOCX file with dynamic content variables. Use <code>[[variable_name]]</code> text tags to define dynamic content variables in the document. See <a href="https://www.docuseal.com/examples/demo_template.docx" target="_blank" class="link font-bold">https://www.docuseal.com/examples/demo_template.docx</a> for the specific text variable syntax, including dynamic content tables and lists. You can also use the <code>{{signature}}</code> field syntax to define fillable fields, as in a PDF.<br><b>Related Guides</b><br><a href="https://www.docuseal.com/guides/use-dynamic-content-variables-in-docx-to-create-personalized-documents" class="link">Use dynamic content variables in DOCX to create personalized documents</a>
+The API endpoint provides functionality to create a one-off submission request from a DOCX file with dynamic content variables. Use <code>[[variable_name]]</code> text tags to define dynamic content variables in the document. See <a href="#
 
 ```typescript
-import docuseal from "@docuseal/api";
+import esign from "@esign/api";
 
-docuseal.configure({ key: "API_KEY", url: "https://api.docuseal.com" });
+esign.configure({ key: "API_KEY", url: "https://api.esign.thinksys.com" });
 
-const submission = await docuseal.createSubmissionFromDocx({
+const submission = await esign.createSubmissionFromDocx({
   name: "Test Submission Document",
   variables: {
     variable_name: "value"
@@ -1841,14 +1841,14 @@ const submission = await docuseal.createSubmissionFromDocx({
 
 ### Create a submission from HTML
 
-This API endpoint allows you to create a one-off submission request document using the provided HTML content, with special field tags rendered as a fillable and signable form.<br><b>Related Guides</b><br><a href="https://www.docuseal.com/guides/create-pdf-document-fillable-form-with-html-api" class="link">Create PDF document fillable form with HTML</a>
+This API endpoint allows you to create a one-off submission request document using the provided HTML content, with special field tags rendered as a fillable and signable form.<br><b>Related Guides</b><br><a href="#
 
 ```typescript
-import docuseal from "@docuseal/api";
+import esign from "@esign/api";
 
-docuseal.configure({ key: "API_KEY", url: "https://api.docuseal.com" });
+esign.configure({ key: "API_KEY", url: "https://api.esign.thinksys.com" });
 
-const submission = await docuseal.createSubmissionFromHtml({
+const submission = await esign.createSubmissionFromHtml({
   name: "Test Submission Document",
   documents: [
     {
@@ -2389,11 +2389,11 @@ and typesetting industry</p>
 The API endpoint allows you to update a submission: change its name, expiration date, and archive or unarchive it.
 
 ```typescript
-import docuseal from "@docuseal/api";
+import esign from "@esign/api";
 
-docuseal.configure({ key: "API_KEY", url: "https://api.docuseal.com" });
+esign.configure({ key: "API_KEY", url: "https://api.esign.thinksys.com" });
 
-const submission = await docuseal.updateSubmission(1001, {
+const submission = await esign.updateSubmission(1001, {
   name: "New Submission Name",
   expire_at: "2024-09-01 12:00:00 UTC",
   archived: true
@@ -2464,11 +2464,11 @@ const submission = await docuseal.updateSubmission(1001, {
 The API endpoint allows you to archive a submission.
 
 ```typescript
-import docuseal from "@docuseal/api";
+import esign from "@esign/api";
 
-docuseal.configure({ key: "API_KEY", url: "https://api.docuseal.com" });
+esign.configure({ key: "API_KEY", url: "https://api.esign.thinksys.com" });
 
-await docuseal.archiveSubmission(1001);
+await esign.archiveSubmission(1001);
 ```
 
 ```json
@@ -2503,11 +2503,11 @@ await docuseal.archiveSubmission(1001);
 The API endpoint provides the ability to retrieve a list of submitters.
 
 ```typescript
-import docuseal from "@docuseal/api";
+import esign from "@esign/api";
 
-docuseal.configure({ key: "API_KEY", url: "https://api.docuseal.com" });
+esign.configure({ key: "API_KEY", url: "https://api.esign.thinksys.com" });
 
-const { data, pagination } = await docuseal.listSubmitters({ limit: 10 });
+const { data, pagination } = await esign.listSubmitters({ limit: 10 });
 ```
 
 ```json
@@ -2618,11 +2618,11 @@ const { data, pagination } = await docuseal.listSubmitters({ limit: 10 });
 The API endpoint provides functionality to retrieve information about a submitter, along with the submitter documents and field values.
 
 ```typescript
-import docuseal from "@docuseal/api";
+import esign from "@esign/api";
 
-docuseal.configure({ key: "API_KEY", url: "https://api.docuseal.com" });
+esign.configure({ key: "API_KEY", url: "https://api.esign.thinksys.com" });
 
-const submitter = await docuseal.getSubmitter(500001);
+const submitter = await esign.getSubmitter(500001);
 ```
 
 ```json
@@ -2654,14 +2654,14 @@ const submitter = await docuseal.getSubmitter(500001);
 
 ### Update a submitter
 
-The API endpoint allows you to update submitter details, pre-fill or update field values and re-send emails.<br><b>Related Guides</b><br><a href="https://www.docuseal.com/guides/pre-fill-pdf-document-form-fields-with-api#automatically-sign-documents-via-api" class="link">Automatically sign documents via API</a>
+The API endpoint allows you to update submitter details, pre-fill or update field values and re-send emails.<br><b>Related Guides</b><br><a href="#
 
 ```typescript
-import docuseal from "@docuseal/api";
+import esign from "@esign/api";
 
-docuseal.configure({ key: "API_KEY", url: "https://api.docuseal.com" });
+esign.configure({ key: "API_KEY", url: "https://api.esign.thinksys.com" });
 
-const submitter = await docuseal.updateSubmitter(500001, {
+const submitter = await esign.updateSubmitter(500001, {
   email: "john.doe@example.com",
   fields: [
     {
@@ -3024,11 +3024,11 @@ const submitter = await docuseal.updateSubmitter(500001, {
 The API endpoint provides the ability to retrieve a list of available document templates.
 
 ```typescript
-import docuseal from "@docuseal/api";
+import esign from "@esign/api";
 
-docuseal.configure({ key: "API_KEY", url: "https://api.docuseal.com" });
+esign.configure({ key: "API_KEY", url: "https://api.esign.thinksys.com" });
 
-const { data, pagination } = await docuseal.listTemplates({ limit: 10 });
+const { data, pagination } = await esign.listTemplates({ limit: 10 });
 ```
 
 ```json
@@ -3135,11 +3135,11 @@ const { data, pagination } = await docuseal.listTemplates({ limit: 10 });
 The API endpoint provides the functionality to retrieve information about a document template.
 
 ```typescript
-import docuseal from "@docuseal/api";
+import esign from "@esign/api";
 
-docuseal.configure({ key: "API_KEY", url: "https://api.docuseal.com" });
+esign.configure({ key: "API_KEY", url: "https://api.esign.thinksys.com" });
 
-const template = await docuseal.getTemplate(1000001);
+const template = await esign.getTemplate(1000001);
 ```
 
 ```json
@@ -3171,15 +3171,15 @@ const template = await docuseal.getTemplate(1000001);
 
 ### Create a template from PDF
 
-The API endpoint provides the functionality to create a fillable document template for a PDF file. Use <code>{{Field Name;role=Signer1;type=date}}</code> text tags to define fillable fields in the document. See <a href="https://www.docuseal.com/examples/fieldtags.pdf" target="_blank" class="link font-bold">https://www.docuseal.com/examples/fieldtags.pdf</a> for more text tag formats. Or specify the exact pixel coordinates of the document fields using `fields` param.<br><b>Related Guides</b><br><a href="https://www.docuseal.com/guides/use-embedded-text-field-tags-in-the-pdf-to-create-a-fillable-form" class="link">Use embedded text field tags to create a fillable form</a>
+The API endpoint provides the functionality to create a fillable document template for a PDF file. Use <code>{{Field Name;role=Signer1;type=date}}</code> text tags to define fillable fields in the document. See <a href="#
 
 
 ```typescript
-import docuseal from "@docuseal/api";
+import esign from "@esign/api";
 
-docuseal.configure({ key: "API_KEY", url: "https://api.docuseal.com" });
+esign.configure({ key: "API_KEY", url: "https://api.esign.thinksys.com" });
 
-const template = await docuseal.createTemplateFromPdf({
+const template = await esign.createTemplateFromPdf({
   name: "Test PDF",
   documents: [
     {
@@ -3567,15 +3567,15 @@ const template = await docuseal.createTemplateFromPdf({
 
 ### Create a template from DOCX
 
-The API endpoint provides the functionality to create a fillable document template for an existing Microsoft Word document. Use <code>{{Field Name;role=Signer1;type=date}}</code> text tags to define fillable fields in the document. See <a href="https://www.docuseal.com/examples/fieldtags.docx" target="_blank" class="link font-bold" >https://www.docuseal.com/examples/fieldtags.docx</a> for more text tag formats. Or specify the exact pixel coordinates of the document fields using `fields` param.<br><b>Related Guides</b><br><a href="https://www.docuseal.com/guides/use-embedded-text-field-tags-in-the-pdf-to-create-a-fillable-form" class="link">Use embedded text field tags to create a fillable form</a>
+The API endpoint provides the functionality to create a fillable document template for an existing Microsoft Word document. Use <code>{{Field Name;role=Signer1;type=date}}</code> text tags to define fillable fields in the document. See <a href="#
 
 
 ```typescript
-import docuseal from "@docuseal/api";
+import esign from "@esign/api";
 
-docuseal.configure({ key: "API_KEY", url: "https://api.docuseal.com" });
+esign.configure({ key: "API_KEY", url: "https://api.esign.thinksys.com" });
 
-const template = await docuseal.createTemplateFromDocx({
+const template = await esign.createTemplateFromDocx({
   name: "Test DOCX",
   documents: [
     {
@@ -3944,14 +3944,14 @@ const template = await docuseal.createTemplateFromDocx({
 
 ### Create a template from HTML
 
-The API endpoint provides the functionality to seamlessly generate a PDF document template by utilizing the provided HTML content while incorporating pre-defined fields.<br><b>Related Guides</b><br><a href="https://www.docuseal.com/guides/create-pdf-document-fillable-form-with-html-api" class="link">Create PDF document fillable form with HTML</a>
+The API endpoint provides the functionality to seamlessly generate a PDF document template by utilizing the provided HTML content while incorporating pre-defined fields.<br><b>Related Guides</b><br><a href="#
 
 ```typescript
-import docuseal from "@docuseal/api";
+import esign from "@esign/api";
 
-docuseal.configure({ key: "API_KEY", url: "https://api.docuseal.com" });
+esign.configure({ key: "API_KEY", url: "https://api.esign.thinksys.com" });
 
-const template = await docuseal.createTemplateFromHtml({
+const template = await esign.createTemplateFromHtml({
   html: `<p>Lorem Ipsum is simply dummy text of the
 <text-field
   name="Industry"
@@ -4084,11 +4084,11 @@ and typesetting industry</p>
 The API endpoint allows you to clone an existing template into a new template.
 
 ```typescript
-import docuseal from "@docuseal/api";
+import esign from "@esign/api";
 
-docuseal.configure({ key: "API_KEY", url: "https://api.docuseal.com" });
+esign.configure({ key: "API_KEY", url: "https://api.esign.thinksys.com" });
 
-const template = await docuseal.cloneTemplate(1000001, {
+const template = await esign.cloneTemplate(1000001, {
   name: "Cloned Template"
 });
 ```
@@ -4152,11 +4152,11 @@ const template = await docuseal.cloneTemplate(1000001, {
 The API endpoint allows you to merge multiple templates with documents and fields into a new combined template.
 
 ```typescript
-import docuseal from "@docuseal/api";
+import esign from "@esign/api";
 
-docuseal.configure({ key: "API_KEY", url: "https://api.docuseal.com" });
+esign.configure({ key: "API_KEY", url: "https://api.esign.thinksys.com" });
 
-const template = await docuseal.mergeTemplates({
+const template = await esign.mergeTemplates({
   template_ids: [
     321,
     432
@@ -4247,11 +4247,11 @@ const template = await docuseal.mergeTemplates({
 The API endpoint provides the functionality to move a document template to a different folder and update the name of the template.
 
 ```typescript
-import docuseal from "@docuseal/api";
+import esign from "@esign/api";
 
-docuseal.configure({ key: "API_KEY", url: "https://api.docuseal.com" });
+esign.configure({ key: "API_KEY", url: "https://api.esign.thinksys.com" });
 
-const template = await docuseal.updateTemplate(1000001, {
+const template = await esign.updateTemplate(1000001, {
   name: "New Document Name",
   folder_name: "New Folder"
 });
@@ -4336,11 +4336,11 @@ const template = await docuseal.updateTemplate(1000001, {
 The API endpoint allows you to add, remove or replace documents in the template with provided PDF/DOCX file or HTML content.
 
 ```typescript
-import docuseal from "@docuseal/api";
+import esign from "@esign/api";
 
-docuseal.configure({ key: "API_KEY", url: "https://api.docuseal.com" });
+esign.configure({ key: "API_KEY", url: "https://api.esign.thinksys.com" });
 
-const template = await docuseal.updateTemplateDocuments(1000001, {
+const template = await esign.updateTemplateDocuments(1000001, {
   documents: [
     {
       file: "string"
@@ -4440,11 +4440,11 @@ const template = await docuseal.updateTemplateDocuments(1000001, {
 The API endpoint allows you to archive a document template.
 
 ```typescript
-import docuseal from "@docuseal/api";
+import esign from "@esign/api";
 
-docuseal.configure({ key: "API_KEY", url: "https://api.docuseal.com" });
+esign.configure({ key: "API_KEY", url: "https://api.esign.thinksys.com" });
 
-await docuseal.archiveTemplate(1000001);
+await esign.archiveTemplate(1000001);
 ```
 
 ```json

@@ -36,7 +36,7 @@ RSpec.describe SendFormCompletedWebhookRequestJob do
         },
         headers: {
           'Content-Type' => 'application/json',
-          'User-Agent' => 'DocuSeal.com Webhook'
+          'User-Agent' => 'ThinkSys E-Sign Webhook'
         }
       ).once
     end
@@ -54,7 +54,7 @@ RSpec.describe SendFormCompletedWebhookRequestJob do
         },
         headers: {
           'Content-Type' => 'application/json',
-          'User-Agent' => 'DocuSeal.com Webhook',
+          'User-Agent' => 'ThinkSys E-Sign Webhook',
           'X-Secret-Header' => 'secret_value'
         }
       ).once

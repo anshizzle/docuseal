@@ -10,7 +10,7 @@ const App = () => {
   const [token, setToken] = useState();
 
   useEffect(() => {
-    fetch('/api/docuseal/builder_token', {
+    fetch('/api/esign/builder_token', {
       method: 'POST',
     })
       .then((response) => response.json())
@@ -50,12 +50,12 @@ const token = jwt.sign({
       "user_email": {
         "type": "string",
         "required": true,
-        "description": "Email of the DocuSeal account admin user who owns the API key used to sign the token."
+        "description": "Email of the E-Sign by ThinkSys account admin user who owns the API key used to sign the token."
       },
       "integration_email": {
         "type": "string",
         "required": false,
-        "description": "Email of the user in your application for whom the form builder is embedded (for example, your SaaS user email). It can be any email address and does not need to belong to an existing DocuSeal user.",
+        "description": "Email of the user in your application for whom the form builder is embedded (for example, your SaaS user email). It can be any email address and does not need to belong to an existing E-Sign by ThinkSys user.",
         "example": "customer@company.com"
       },
       "template_id": {
@@ -95,7 +95,7 @@ const token = jwt.sign({
   "host": {
     "type": "string",
     "required": false,
-    "description": "DocuSeal host domain name. Only use this attribute if you are using the on-premises DocuSeal installation or docuseal.eu Cloud.",
+    "description": "E-Sign by ThinkSys host domain name. Only use this attribute if you are using the on-premises E-Sign by ThinkSys installation or esign.eu Cloud.",
     "example": "yourdomain.com"
   },
   "customButton": {
@@ -530,7 +530,7 @@ const token = jwt.sign({
     "type": "object",
     "required": false,
     "default": "{}",
-    "description": "Object that contains i18n keys to replace the default UI text with custom values. See <a href=\"https://github.com/docusealco/docuseal/blob/master/app/javascript/template_builder/i18n.js\" class=\"link\" target=\"_blank\" rel=\"nofollow\">template_builder/i18n.js</a> for available i18n keys."
+    "description": "Object that contains i18n keys to replace the default UI text with custom values. See <a href=\"https://github.com/esignco/esign/blob/master/app/javascript/template_builder/i18n.js\" class=\"link\" target=\"_blank\" rel=\"nofollow\">template_builder/i18n.js</a> for available i18n keys."
   },
   "backgroundColor": {
     "type": "string",
