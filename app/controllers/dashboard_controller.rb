@@ -20,9 +20,9 @@ class DashboardController < ApplicationController
   private
 
   def maybe_redirect_product_url
-    return if !Docuseal.multitenant? || signed_in?
+    return if !ESign.multitenant? || signed_in?
 
-    redirect_to Docuseal::PRODUCT_URL, allow_other_host: true, status: :moved_permanently
+    redirect_to ESign::PRODUCT_URL, allow_other_host: true, status: :moved_permanently
   end
 
   def maybe_redirect_mfa_setup

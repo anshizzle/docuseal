@@ -44,7 +44,7 @@ module Submissions
 
         io = StringIO.new
 
-        document.trailer.info[:Creator] = "#{Docuseal.product_name} (#{Docuseal::PRODUCT_URL})"
+        document.trailer.info[:Creator] = "#{ESign.product_name} (#{ESign::PRODUCT_URL})"
 
         if pkcs
           sign_params = {
@@ -73,7 +73,7 @@ module Submissions
     def build_audit_trail(submission)
       account = submission.account
       verify_url = Rails.application.routes.url_helpers.settings_esign_url(
-        **Docuseal.default_url_options, host: ENV.fetch('EMAIL_HOST', Docuseal.default_url_options[:host])
+        **ESign.default_url_options, host: ENV.fetch('EMAIL_HOST', ESign.default_url_options[:host])
       )
 
       page_size =
@@ -85,7 +85,7 @@ module Submissions
 
       composer = HexaPDF::Composer.new(skip_page_creation: true)
 
-      if Docuseal.pdf_format == 'pdf/a-3b'
+      if ESign.pdf_format == 'pdf/a-3b'
         composer.document.task(:pdfa, level: '3b')
       elsif FONT_NAME == 'GoNotoKurrent'
         composer.document.task(:pdfa)
@@ -429,7 +429,7 @@ module Submissions
                     if with_file_links
                       ActiveStorage::Blob.proxy_url(attachment.blob, expires_at: file_links_expire_at)
                     else
-                      r.submissions_preview_url(submission.slug, **Docuseal.default_url_options)
+                      r.submissions_preview_url(submission.slug, **ESign.default_url_options)
                     end
 
                   { link:, text: "#{TextUtils.maybe_rtl_reverse(attachment.filename.to_s)}\n", style: :link }
@@ -568,7 +568,7 @@ module Submissions
       column.image(PdfIcons.logo_io, width: 40, height: 40, position: :float)
 
       column.formatted_text([{ text: 'E-Sign by ThinkSys',
-                               link: Docuseal::PRODUCT_EMAIL_URL }],
+                               link: ESign::PRODUCT_EMAIL_URL }],
                             font_size: 20,
                             font: [FONT_NAME, { variant: :bold }],
                             width: 100,

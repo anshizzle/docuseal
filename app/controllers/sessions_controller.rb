@@ -12,7 +12,7 @@ class SessionsController < Devise::SessionsController
   def create
     email = sign_in_params[:email].to_s.downcase
 
-    if Docuseal.multitenant? && !User.exists?(email:)
+    if ESign.multitenant? && !User.exists?(email:)
       Rollbar.warning('Sign in new user') if defined?(Rollbar)
 
       respond_to do |format|
@@ -44,7 +44,7 @@ class SessionsController < Devise::SessionsController
 
   def after_sign_in_path_for(...)
     if params[:redir].present?
-      return console_redirect_index_path(redir: params[:redir]) if params[:redir].starts_with?(Docuseal::CONSOLE_URL)
+      return console_redirect_index_path(redir: params[:redir]) if params[:redir].starts_with?(ESign::CONSOLE_URL)
 
       return params[:redir]
     end

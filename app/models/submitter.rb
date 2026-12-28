@@ -61,7 +61,7 @@ class Submitter < ApplicationRecord
   has_many_attached :attachments
   has_many_attached :preview_documents
   has_many :template_accesses, through: :submission
-  has_many :email_events, as: :emailable, dependent: (Docuseal.multitenant? ? nil : :destroy)
+  has_many :email_events, as: :emailable, dependent: (ESign.multitenant? ? nil : :destroy)
 
   has_many :document_generation_events, dependent: :destroy
   has_many :submission_events, dependent: :destroy
@@ -72,7 +72,7 @@ class Submitter < ApplicationRecord
 
   before_validation :set_template_id, on: :create
 
-  after_destroy :anonymize_email_events, if: -> { Docuseal.multitenant? }
+  after_destroy :anonymize_email_events, if: -> { ESign.multitenant? }
 
   def status
     if declined_at?

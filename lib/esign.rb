@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-module Docuseal
+module ESign
   PRODUCT_URL = 'https://www.thinksys.com'
   PRODUCT_EMAIL_URL = ENV.fetch('PRODUCT_EMAIL_URL', PRODUCT_URL)
   NEWSLETTER_URL = ''
@@ -58,9 +58,9 @@ module Docuseal
   end
 
   def default_pkcs
-    return if Docuseal::CERTS['enabled'] == false
+    return if ESign::CERTS['enabled'] == false
 
-    @default_pkcs ||= GenerateCertificate.load_pkcs(Docuseal::CERTS)
+    @default_pkcs ||= GenerateCertificate.load_pkcs(ESign::CERTS)
   end
 
   def fulltext_search?
@@ -68,7 +68,7 @@ module Docuseal
 
     @fulltext_search =
       if SearchEntry.table_exists?
-        Docuseal.multitenant? || AccountConfig.exists?(key: :fulltext_search, value: true)
+        ESign.multitenant? || AccountConfig.exists?(key: :fulltext_search, value: true)
       else
         false
       end

@@ -29,7 +29,7 @@ module Submitters
       return true if current_user && submitter.email == current_user.email &&
                      current_user.account_id == submitter.account_id
 
-      Docuseal.multitenant? || Accounts.can_send_emails?(template.account)
+      ESign.multitenant? || Accounts.can_send_emails?(template.account)
     end
 
     def assign_start_form_cookie(submitter, request)

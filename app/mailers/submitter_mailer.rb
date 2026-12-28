@@ -187,7 +187,7 @@ class SubmitterMailer < ApplicationMailer
     assign_message_metadata('otp_verification_email', submitter)
 
     from =
-      if Docuseal.multitenant? &&
+      if ESign.multitenant? &&
          AccountConfig.exists?(account_id: submitter.account_id, key: 'custom_otp_email', value: true)
         from_address_for_submitter(submitter)
       else
@@ -318,7 +318,7 @@ class SubmitterMailer < ApplicationMailer
   end
 
   def maybe_set_custom_domain(submitter)
-    if Docuseal.multitenant? && (config = AccountConfig.find_by(account_id: submitter.account_id, key: :custom_domain))
+    if ESign.multitenant? && (config = AccountConfig.find_by(account_id: submitter.account_id, key: :custom_domain))
       @custom_domain = config.value
     end
   end

@@ -157,7 +157,7 @@ module Templates
     end
 
     def document_extensions
-      Docuseal.advanced_formats? ? DOCUMENT_EXTENSIONS : WORD_EXTENSIONS
+      ESign.advanced_formats? ? DOCUMENT_EXTENSIONS : WORD_EXTENSIONS
     end
   end
 end

@@ -543,7 +543,7 @@ module Submissions
                 if with_file_links
                   ActiveStorage::Blob.proxy_url(attachment.blob, expires_at: file_links_expire_at)
                 else
-                  r.submissions_preview_url(submission.slug, **Docuseal.default_url_options)
+                  r.submissions_preview_url(submission.slug, **ESign.default_url_options)
                 end
 
               page[:Annots] << pdf.add(
@@ -769,7 +769,7 @@ module Submissions
 
       pdf.trailer.info[:Creator] = info_creator
 
-      if Docuseal.pdf_format == 'pdf/a-3b'
+      if ESign.pdf_format == 'pdf/a-3b'
         pdfa_listener = pdf.task(:pdfa, level: '3b')
         pdf.config['font.map'] = PDFA_FONT_MAP
       end
@@ -1028,7 +1028,7 @@ module Submissions
       reason_name = submitter.email || submitter.name || submitter.phone
 
       config =
-        if Docuseal.multitenant?
+        if ESign.multitenant?
           AccountConfig.where(account: submitter.account, key: AccountConfig::ESIGNING_PREFERENCE_KEY)
                        .first_or_initialize(value: 'single')
         else
@@ -1047,7 +1047,7 @@ module Submissions
     end
 
     def info_creator
-      "#{Docuseal.product_name} (#{Docuseal::PRODUCT_URL})"
+      "#{ESign.product_name} (#{ESign::PRODUCT_URL})"
     end
 
     def detached_signature?(_submitter)

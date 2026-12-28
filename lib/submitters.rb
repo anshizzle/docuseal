@@ -21,7 +21,7 @@ module Submitters
   module_function
 
   def search(current_user, submitters, keyword)
-    if Docuseal.fulltext_search?
+    if ESign.fulltext_search?
       fulltext_search(current_user, submitters, keyword)
     else
       plain_search(submitters, keyword)
@@ -264,7 +264,7 @@ module Submitters
 
     RateLimit.call("send-otp-code-#{request.remote_ip}", limit: 2, ttl: 45.seconds, enabled: true)
 
-    if Docuseal.multitenant? && email_bounced_recently?(submitter.email)
+    if ESign.multitenant? && email_bounced_recently?(submitter.email)
       Rollbar.warning("Bounced OTP email for template: #{submitter.submission.template.id}") if defined?(Rollbar)
 
       raise BouncedEmail, I18n.t(:verification_email_bounced)
