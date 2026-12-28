@@ -20,7 +20,7 @@ class AccountsController < ApplicationController
   def update
     current_account.update!(account_params)
 
-    unless ESign.multitenant?
+    unless Tsesign.multitenant?
       @encrypted_config = EncryptedConfig.find_or_initialize_by(account: current_account,
                                                                 key: EncryptedConfig::APP_URL_KEY)
 
@@ -35,7 +35,7 @@ class AccountsController < ApplicationController
 
         @encrypted_config.save!
 
-        ESign.refresh_default_url_options!
+        Tsesign.refresh_default_url_options!
       end
     end
 

@@ -15,9 +15,9 @@ module Submissions
 
       io = StringIO.new
 
-      pdf.trailer.info[:Creator] = "#{ESign.product_name} (#{ESign::PRODUCT_URL})"
+      pdf.trailer.info[:Creator] = "#{Tsesign.product_name} (#{Tsesign::PRODUCT_URL})"
 
-      if ESign.pdf_format == 'pdf/a-3b'
+      if Tsesign.pdf_format == 'pdf/a-3b'
         pdf.task(:pdfa, level: '3b')
         pdf.config['font.map'] = GenerateResultAttachments::PDFA_FONT_MAP
       end

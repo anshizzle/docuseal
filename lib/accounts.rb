@@ -79,22 +79,22 @@ module Accounts
 
   def load_signing_pkcs(account)
     cert_data =
-      if ESign.multitenant?
+      if Tsesign.multitenant?
         data = EncryptedConfig.find_by(account:, key: EncryptedConfig::ESIGN_CERTS_KEY)&.value
 
-        return ESign.default_pkcs if data.blank?
+        return Tsesign.default_pkcs if data.blank?
 
         data
       else
-        return ESign.default_pkcs if ESign::CERTS.present?
+        return Tsesign.default_pkcs if Tsesign::CERTS.present?
 
         EncryptedConfig.find_by(account:, key: EncryptedConfig::ESIGN_CERTS_KEY)&.value ||
           EncryptedConfig.find_by(key: EncryptedConfig::ESIGN_CERTS_KEY).value
       end
 
     if (default_cert = cert_data['custom']&.find { |e| e['status'] == 'default' })
-      if default_cert['name'] == ESign::AATL_CERT_NAME
-        ESign.default_pkcs
+      if default_cert['name'] == Tsesign::AATL_CERT_NAME
+        Tsesign.default_pkcs
       else
         OpenSSL::PKCS12.new(Base64.urlsafe_decode64(default_cert['data']), default_cert['password'].to_s)
       end
@@ -104,12 +104,12 @@ module Accounts
   end
 
   def load_timeserver_url(account)
-    if ESign.multitenant?
-      ESign::TIMESERVER_URL
+    if Tsesign.multitenant?
+      Tsesign::TIMESERVER_URL
     else
       url = EncryptedConfig.find_by(account:, key: EncryptedConfig::TIMESTAMP_SERVER_URL_KEY)&.value
 
-      unless ESign.multitenant?
+      unless Tsesign.multitenant?
         url ||=
           Account.order(:id).first.encrypted_configs.find_by(key: EncryptedConfig::TIMESTAMP_SERVER_URL_KEY)&.value
       end
@@ -120,12 +120,12 @@ module Accounts
 
   def load_trusted_certs(account)
     cert_data =
-      if ESign.multitenant?
+      if Tsesign.multitenant?
         value = EncryptedConfig.find_by(account:, key: EncryptedConfig::ESIGN_CERTS_KEY)&.value || {}
 
-        ESign::CERTS.merge(value)
-      elsif ESign::CERTS.present?
-        ESign::CERTS
+        Tsesign::CERTS.merge(value)
+      elsif Tsesign::CERTS.present?
+        Tsesign::CERTS
       else
         EncryptedConfig.find_by(key: EncryptedConfig::ESIGN_CERTS_KEY)&.value || {}
       end
@@ -142,11 +142,11 @@ module Accounts
      *default_pkcs.ca_certs,
      *custom_certs.map(&:certificate),
      *custom_certs.flat_map(&:ca_certs).compact,
-     *ESign.trusted_certs]
+     *Tsesign.trusted_certs]
   end
 
   def can_send_emails?(_account, **_params)
-    return true if ESign.multitenant?
+    return true if Tsesign.multitenant?
     return true if Rails.env.development?
     return true if ENV['SMTP_ADDRESS'].present?
 

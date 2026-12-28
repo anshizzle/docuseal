@@ -10,7 +10,7 @@ class TemplateMailer < ApplicationMailer
     assign_message_metadata('otp_verification_email', template)
 
     from =
-      if ESign.multitenant? &&
+      if Tsesign.multitenant? &&
          AccountConfig.exists?(account_id: template.account_id, key: 'custom_otp_email', value: true)
         put_metadata('from_user_id' => template.author_id)
 

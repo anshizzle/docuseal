@@ -9,7 +9,7 @@ class TimestampServerController < ApplicationController
   TimestampError = Class.new(StandardError)
 
   def create
-    return head :not_found if ESign.multitenant?
+    return head :not_found if Tsesign.multitenant?
 
     test_timeserver_url(@encrypted_config.value) if @encrypted_config.value.present?
 

@@ -10,10 +10,10 @@ class ConsoleRedirectController < ApplicationController
     end
 
     if request.path == '/upgrade'
-      params[:redir] = ESign.multitenant? ? "#{ESign::CONSOLE_URL}/plans" : "#{ESign::CONSOLE_URL}/on_premises"
+      params[:redir] = Tsesign.multitenant? ? "#{Tsesign::CONSOLE_URL}/plans" : "#{Tsesign::CONSOLE_URL}/on_premises"
     end
 
-    params[:redir] = "#{ESign::CONSOLE_URL}/manage" if request.path == '/manage'
+    params[:redir] = "#{Tsesign::CONSOLE_URL}/manage" if request.path == '/manage'
 
     return redirect_to(new_user_session_path({ redir: params[:redir] }.compact)) if true_user.blank?
 
@@ -22,9 +22,9 @@ class ConsoleRedirectController < ApplicationController
                                exp: 1.minute.from_now.to_i)
 
     redir_uri = Addressable::URI.parse(params[:redir])
-    path = redir_uri.path if params[:redir].to_s.starts_with?(ESign::CONSOLE_URL)
+    path = redir_uri.path if params[:redir].to_s.starts_with?(Tsesign::CONSOLE_URL)
 
-    redirect_to "#{ESign::CONSOLE_URL}#{path}?#{{ **redir_uri&.query_values, 'auth' => auth }.to_query}",
+    redirect_to "#{Tsesign::CONSOLE_URL}#{path}?#{{ **redir_uri&.query_values, 'auth' => auth }.to_query}",
                 allow_other_host: true
   end
 end

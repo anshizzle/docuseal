@@ -86,7 +86,7 @@ module Api
     private
 
     def validate_fields_size
-      return if !ESign.multitenant? || request.content_length.to_i <= MAX_FIELDS_SIZE
+      return if !Tsesign.multitenant? || request.content_length.to_i <= MAX_FIELDS_SIZE
 
       Rollbar.warning("Template fields size: #{@template.id}") if defined?(Rollbar)
 

@@ -30,7 +30,7 @@ module Submissions
   end
 
   def search(current_user, submissions, keyword, search_values: false, search_template: false)
-    if ESign.fulltext_search?
+    if Tsesign.fulltext_search?
       fulltext_search(current_user, submissions, keyword, search_template:)
     else
       plain_search(submissions, keyword, search_values:, search_template:)

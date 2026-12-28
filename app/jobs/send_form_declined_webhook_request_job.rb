@@ -20,7 +20,7 @@ class SendFormDeclinedWebhookRequestJob
 
     return if webhook_url.url.blank? || webhook_url.events.exclude?('form.declined')
 
-    ActiveStorage::Current.url_options = ESign.default_url_options
+    ActiveStorage::Current.url_options = Tsesign.default_url_options
 
     resp = SendWebhookRequest.call(webhook_url, event_type: 'form.declined',
                                                 event_uuid: params['event_uuid'],

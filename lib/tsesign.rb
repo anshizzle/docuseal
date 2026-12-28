@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-module ESign
+module Tsesign
   PRODUCT_URL = 'https://www.thinksys.com'
   PRODUCT_EMAIL_URL = ENV.fetch('PRODUCT_EMAIL_URL', PRODUCT_URL)
   NEWSLETTER_URL = ''
@@ -58,9 +58,9 @@ module ESign
   end
 
   def default_pkcs
-    return if ESign::CERTS['enabled'] == false
+    return if Tsesign::CERTS['enabled'] == false
 
-    @default_pkcs ||= GenerateCertificate.load_pkcs(ESign::CERTS)
+    @default_pkcs ||= GenerateCertificate.load_pkcs(Tsesign::CERTS)
   end
 
   def fulltext_search?
@@ -68,7 +68,7 @@ module ESign
 
     @fulltext_search =
       if SearchEntry.table_exists?
-        ESign.multitenant? || AccountConfig.exists?(key: :fulltext_search, value: true)
+        Tsesign.multitenant? || AccountConfig.exists?(key: :fulltext_search, value: true)
       else
         false
       end

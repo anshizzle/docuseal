@@ -22,7 +22,7 @@ class SendFormCompletedWebhookRequestJob
 
     Submissions::EnsureResultGenerated.call(submitter)
 
-    ActiveStorage::Current.url_options = ESign.default_url_options
+    ActiveStorage::Current.url_options = Tsesign.default_url_options
 
     resp = SendWebhookRequest.call(webhook_url, event_type: 'form.completed',
                                                 event_uuid: params['event_uuid'],

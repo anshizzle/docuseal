@@ -11,7 +11,7 @@ class ApplicationMailer < ActionMailer::Base
   register_observer ActionMailerEventsObserver
 
   before_action do
-    ActiveStorage::Current.url_options = ESign.default_url_options
+    ActiveStorage::Current.url_options = Tsesign.default_url_options
   end
 
   after_action :set_message_metadata
@@ -30,7 +30,7 @@ class ApplicationMailer < ActionMailer::Base
   end
 
   def default_url_options
-    ESign.default_url_options.merge(host: ENV.fetch('EMAIL_HOST', ESign.default_url_options[:host]))
+    Tsesign.default_url_options.merge(host: ENV.fetch('EMAIL_HOST', Tsesign.default_url_options[:host]))
   end
 
   def set_message_metadata

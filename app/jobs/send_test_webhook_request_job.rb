@@ -19,7 +19,7 @@ class SendTestWebhookRequestJob
 
     return unless webhook_url
 
-    if ESign.multitenant?
+    if Tsesign.multitenant?
       uri = begin
         URI(webhook_url.url)
       rescue URI::Error
@@ -39,7 +39,7 @@ class SendTestWebhookRequestJob
     Faraday.post(webhook_url.url, body_json,
                  'Content-Type' => 'application/json',
                  'User-Agent' => USER_AGENT,
-                 'X-ESign-Signature' => WebhookUrls::Signatures.sign(webhook_url.hmac_secret, body: body_json),
+                 'X-Tsesign-Signature' => WebhookUrls::Signatures.sign(webhook_url.hmac_secret, body: body_json),
                  **webhook_url.secret.to_h)
   end
 end

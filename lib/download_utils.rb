@@ -37,7 +37,7 @@ module DownloadUtils
 
   module_function
 
-  def call(url, validate: ESign.multitenant?)
+  def call(url, validate: Tsesign.multitenant?)
     uri = begin
       URI(url)
     rescue URI::Error
@@ -50,7 +50,7 @@ module DownloadUtils
 
     resp = conn(validate:).get(uri) do |req|
       req.options.on_data = proc do |chunk, received_bytes, env|
-        if ESign.multitenant? &&
+        if Tsesign.multitenant? &&
            (env.response_headers['content-length'].to_i > MAX_SIZE || received_bytes > MAX_SIZE)
           Rollbar.warning('File is too large') if defined?(Rollbar)
 
@@ -74,7 +74,7 @@ module DownloadUtils
     raise UnableToDownload, "Error loading: #{uri}. Can't download from localhost." if uri.host.in?(LOCALHOSTS)
   end
 
-  def conn(validate: ESign.multitenant?)
+  def conn(validate: Tsesign.multitenant?)
     Faraday.new do |faraday|
       faraday.response :follow_redirects, callback: lambda { |_, new_env|
         validate_uri!(new_env[:url]) if validate

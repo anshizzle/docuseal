@@ -26,7 +26,7 @@ class Ability
     can :manage, :mcp
 
     # Unlock all features for self-hosted installs
-    unless ESign.multitenant?
+    unless Tsesign.multitenant?
       can :manage, :bulk_send
       can :manage, :sms_verification
       can :manage, :email_reminders

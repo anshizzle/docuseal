@@ -13,7 +13,7 @@ module Mcp
         protocolVersion: '2025-11-25',
         serverInfo: {
           name: 'E-Sign by ThinkSys',
-          version: ESign.version.to_s
+          version: Tsesign.version.to_s
         },
         capabilities: {
           tools: {

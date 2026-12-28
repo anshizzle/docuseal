@@ -7,7 +7,7 @@ class PreviewDocumentPageController < ActionController::API
 
   TMPFILE_PREFIX = 'attachment-'
   TMPFILE_TTL = 5.minutes
-  TMPFILE_MAX_TOTAL_SIZE = ESign.multitenant? ? 400.megabytes : 1.gigabyte
+  TMPFILE_MAX_TOTAL_SIZE = Tsesign.multitenant? ? 400.megabytes : 1.gigabyte
 
   def show
     result_data =

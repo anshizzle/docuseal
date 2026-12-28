@@ -62,7 +62,7 @@ RSpec.describe SendSubmissionCreatedWebhookRequestJob do
       captured_signature = nil
       stub_request(:post, webhook_url.url).with do |req|
         captured_body = req.body
-        captured_signature = req.headers['X-ESign-Signature']
+        captured_signature = req.headers['X-Tsesign-Signature']
       end.to_return(status: 200)
 
       described_class.new.perform('submission_id' => submission.id, 'webhook_url_id' => webhook_url.id,
