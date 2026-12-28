@@ -102,10 +102,10 @@
     >
       {{ t('powered_by') }}
       <a
-        href="https://www.docuseal.com/start"
+        href="https://www.thinksys.com"
         target="_blank"
         class="underline"
-      >DocuSeal</a> - {{ t('open_source_documents_software') }}
+      >E-Sign by ThinkSys</a>
     </div>
   </div>
 </template>

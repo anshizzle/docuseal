@@ -1,40 +1,24 @@
 # frozen_string_literal: true
 
 module Docuseal
-  PRODUCT_URL = 'https://www.docuseal.com'
+  PRODUCT_URL = 'https://www.thinksys.com'
   PRODUCT_EMAIL_URL = ENV.fetch('PRODUCT_EMAIL_URL', PRODUCT_URL)
-  NEWSLETTER_URL = "#{PRODUCT_URL}/newsletters".freeze
-  PRODUCT_NAME = 'DocuSeal'
+  NEWSLETTER_URL = ''
+  PRODUCT_NAME = 'E-Sign by ThinkSys'
   DEFAULT_APP_URL = ENV.fetch('APP_URL', 'http://localhost:3000')
-  GITHUB_URL = 'https://github.com/docusealco/docuseal'
-  DISCORD_URL = 'https://discord.gg/qygYCDGck9'
-  TWITTER_URL = 'https://twitter.com/docusealco'
-  TWITTER_HANDLE = '@docusealco'
-  CHATGPT_URL = "#{PRODUCT_URL}/chat".freeze
-  APP_STORE_URL = 'https://apps.apple.com/us/app/docuseal-e-signature/id6823564236'
-  GOOGLE_PLAY_URL = 'https://play.google.com/store/apps/details?id=com.docuseal.app'
-  SUPPORT_EMAIL = 'support@docuseal.com'
+  GITHUB_URL = ''
+  DISCORD_URL = ''
+  TWITTER_URL = ''
+  TWITTER_HANDLE = ''
+  CHATGPT_URL = ''
+  APP_STORE_URL = ''
+  GOOGLE_PLAY_URL = ''
+  SUPPORT_EMAIL = 'support@thinksys.com'
   HOST = ENV.fetch('HOST', 'localhost')
   AATL_CERT_NAME = 'docuseal_aatl'
-  CONSOLE_URL = if Rails.env.development?
-                  'http://console.localhost.io:3001'
-                elsif ENV['MULTITENANT'] == 'true'
-                  "https://console.#{HOST}"
-                else
-                  'https://console.docuseal.com'
-                end
-  CLOUD_URL = if Rails.env.development?
-                'http://localhost:3000'
-              else
-                'https://docuseal.com'
-              end
-  CDN_URL = if Rails.env.development?
-              'http://localhost:3000'
-            elsif ENV['MULTITENANT'] == 'true'
-              "https://cdn.#{HOST}"
-            else
-              'https://cdn.docuseal.com'
-            end
+  CONSOLE_URL = ''
+  CLOUD_URL = ''
+  CDN_URL = ''
 
   CERTS = JSON.parse(ENV.fetch('CERTS', '{}'))
   TIMESERVER_URL = ENV.fetch('TIMESERVER_URL', nil)
