@@ -5,6 +5,9 @@ class McpController < ActionController::Metal
     'search_templates' => Mcp::SearchTemplatesController,
     'load_template' => Mcp::LoadTemplateController,
     'create_template' => Mcp::CreateTemplateController,
+    'upload_document' => Mcp::UploadDocumentController,
+    'create_template_with_fields' => Mcp::CreateTemplateWithFieldsController,
+    'preview_template' => Mcp::PreviewTemplateController,
     'send_documents' => Mcp::SendDocumentsController,
     'search_documents' => Mcp::SearchDocumentsController
   }.freeze

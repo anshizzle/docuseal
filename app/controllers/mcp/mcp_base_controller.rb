@@ -46,6 +46,10 @@ module Mcp
       render_result(content: [{ type: 'text', text: data.to_json }])
     end
 
+    def render_tool_content(content_blocks)
+      render_result(content: content_blocks)
+    end
+
     def render_tool_error(message)
       render_result(content: [{ type: 'text', text: message }], isError: true)
     end
