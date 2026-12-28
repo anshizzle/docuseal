@@ -556,13 +556,9 @@
             :key="currentField.uuid"
             v-model="values[currentField.uuid]"
             :field="currentField"
-            :locale="language?.toLowerCase() || browserLanguage"
             :show-field-names="showFieldNames"
-            :verified-value="phoneVerifiedValues[currentField.uuid]"
             :default-value="submitter.phone"
-            :submitter-slug="submitterSlug"
             @focus="scrollIntoField(currentField)"
-            @submit="!isSubmitting && submitStep()"
           />
           <PaymentStep
             v-else-if="currentField.type === 'payment'"

@@ -2,7 +2,7 @@
   <div>
     <label
       v-if="showFieldNames"
-      :for="isCodeSent ? 'one_time_code' : field.uuid"
+      :for="field.uuid"
       class="label text-xl sm:text-2xl py-0 mb-2 sm:mb-3.5 field-name-label"
       :class="{ 'mb-2': !field.description }"
     >
@@ -11,7 +11,7 @@
         :string="field.title"
       />
       <template v-else>
-        {{ field.name || t('verified_phone_number') }}
+        {{ field.name || t('phone_number') }}
       </template>
     </label>
     <div
@@ -28,47 +28,7 @@
         name="normalize_phone"
         value="true"
       >
-      <div v-if="isCodeSent">
-        <input
-          id="one_time_code"
-          class="base-input !text-2xl w-full text-center"
-          name="one_time_code"
-          type="text"
-          autocomplete="one-time-code"
-          :placeholder="t('six_digits_code')"
-          required
-          maxlength="6"
-          autofocus
-          inputmode="numeric"
-          @input="onInputCode"
-        >
-        <div class="flex justify-between mt-2 -mb-2 md:-mb-4">
-          <button
-            v-if="!defaultValue"
-            type="button"
-            class="link change-phone-number-link"
-            @click="isCodeSent = false"
-          >
-            {{ t('change_phone_number') }}
-          </button>
-          <span
-            v-if="resendCodeCountdown > 0"
-            class="link"
-          >
-            {{ t('wait_countdown_seconds').replace('{countdown}', resendCodeCountdown) }}
-          </span>
-          <button
-            v-else
-            type="button"
-            class="link resend-code-link"
-            @click="resendCode"
-          >
-            {{ isResendLoading ? t('sending') : t('resend_code') }}
-          </button>
-        </div>
-      </div>
       <div
-        v-show="!isCodeSent"
         class="flex w-full rounded-full outline-neutral-content outline-2 outline-offset-2 focus-within:outline phone-number-input-container"
       >
         <div
@@ -123,43 +83,16 @@
 import MarkdownContent from './markdown_content'
 import phoneData from './phone_data'
 
-function throttle (func, delay) {
-  let lastCallTime = 0
-
-  return function (...args) {
-    const now = Date.now()
-
-    if (now - lastCallTime >= delay) {
-      func.apply(this, args)
-      lastCallTime = now
-    }
-  }
-}
-
 export default {
   name: 'PhoneStep',
   components: {
     MarkdownContent
   },
-  inject: ['t', 'baseUrl'],
+  inject: ['t'],
   props: {
     field: {
       type: Object,
       required: true
-    },
-    verifiedValue: {
-      type: String,
-      required: false,
-      default: ''
-    },
-    submitterSlug: {
-      type: String,
-      required: true
-    },
-    locale: {
-      type: String,
-      required: false,
-      default: 'en'
     },
     showFieldNames: {
       type: Boolean,
@@ -177,13 +110,9 @@ export default {
       default: ''
     }
   },
-  emits: ['update:model-value', 'focus', 'submit'],
+  emits: ['update:model-value', 'focus'],
   data () {
     return {
-      isCodeSent: false,
-      codeSentAt: null,
-      resendCodeCountdown: 0,
-      isResendLoading: false,
       phoneValue: this.modelValue || this.defaultValue || '',
       selectedCountry: {}
     }
@@ -230,15 +159,7 @@ export default {
       this.selectedCountry = this.countries.find((country) => country.tz.includes(tz)) || this.countries[0]
     }
   },
-  beforeUnmount () {
-    if (this.interval) {
-      clearInterval(this.interval)
-    }
-  },
   methods: {
-    emitSubmit: throttle(function (e) {
-      this.$emit('submit')
-    }, 1000),
     onCountrySelect (country) {
       if (this.selectedCountry.flag !== country.flag) {
         this.phoneValue = this.phoneValue.replace(`+${this.selectedCountry.dial}`, `+${country.dial}`)
@@ -255,90 +176,16 @@ export default {
         this.selectedCountry = this.countriesDialIndex[this.detectedPhoneValueDialCode]
       }
     },
-    onInputCode (e) {
-      if (e.target.value.length === 6) {
-        this.emitSubmit()
-      }
-    },
-    resendCode () {
-      if (this.codeSentAt && Date.now() - this.codeSentAt < 30000) {
-        this.startResendCodeCountdown()
-      } else {
-        this.isResendLoading = true
-
-        this.sendVerificationCode().then(() => {
-          alert(this.t('verification_code_has_been_resent'))
-        }).finally(() => {
-          this.isResendLoading = false
-        })
-      }
-    },
-    startResendCodeCountdown () {
-      this.resendCodeCountdown = 30 - parseInt((Date.now() - this.codeSentAt) / 1000)
-
-      this.interval = setInterval(() => {
-        this.resendCodeCountdown--
-
-        if (this.resendCodeCountdown <= 0) {
-          clearInterval(this.interval)
-        }
-      }, 1000)
-    },
-    sendVerificationCode () {
-      const options = {
-        method: 'POST',
-        body: JSON.stringify({
-          submitter_slug: this.submitterSlug,
-          locale: this.locale,
-          phone: this.fullInternationalPhoneValue
-        }),
-        headers: { 'Content-Type': 'application/json' }
-      }
-
-      return fetch(this.baseUrl + `/s/${this.submitterSlug}/send_phone_verification_code`, options).then((resp) => {
-        if (resp.status === 404) {
-          return fetch(this.baseUrl + '/api/send_phone_verification_code', options)
-        } else {
-          return resp
-        }
-      }).then(async (resp) => {
-        if ([422, 429].includes(resp.status)) {
-          const data = await resp.json()
-
-          if (resp.status === 422) {
-            alert(data.error || this.t('number_phone_is_invalid').replace('{number}', this.fullInternationalPhoneValue))
-          } else if (resp.status === 429) {
-            alert(data.error)
-          }
-
-          return Promise.reject(new Error(data.error))
-        } else if (resp.ok) {
-          this.codeSentAt = Date.now()
-
-          return resp
-        }
-      })
-    },
     async submit () {
-      if (this.verifiedValue && this.verifiedValue === this.modelValue) {
-        return Promise.resolve({})
-      }
-
       if (!this.fullInternationalPhoneValue.toString().startsWith('+')) {
         alert(this.t('use_international_format'))
 
         return Promise.reject(new Error('phone invalid'))
-      } else if (!this.isCodeSent) {
-        return this.sendVerificationCode().then(() => {
-          this.$emit('update:model-value', this.fullInternationalPhoneValue)
-
-          this.isCodeSent = true
-
-          return Promise.reject(new Error('verify with code'))
-        })
-      } else {
-        return Promise.resolve({})
       }
+
+      this.$emit('update:model-value', this.fullInternationalPhoneValue)
+
+      return Promise.resolve({})
     }
   }
 }
