@@ -10,7 +10,17 @@ class SubmissionsDownloadController < ApplicationController
 
     Submissions::EnsureResultGenerated.call(last_submitter)
 
-    if params[:combined] == 'true'
+    if params[:audit_trail] == 'true'
+      Submissions::EnsureAuditGenerated.call(@submission) if @submission.audit_trail.blank?
+
+      url = @submission.audit_trail_url
+
+      if url
+        render json: [url]
+      else
+        head :not_found
+      end
+    elsif params[:combined] == 'true'
       url = Submitters.build_combined_url(last_submitter)
 
       if url

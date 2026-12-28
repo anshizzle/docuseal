@@ -1,0 +1,14 @@
+<native-action data-label="<%= t('download_event_log') %>" data-icon="download">
+  <li>
+    <download-button role="button" tabindex="0" data-src="<%= submission_download_index_path(@submission, audit_trail: true) %>" class="flex items-center">
+      <span class="flex items-center justify-center space-x-2" data-target="download-button.defaultButton">
+        <%= svg_icon('download', class: 'w-6 h-6 flex-shrink-0') %>
+        <span class="whitespace-nowrap"><%= t('download_event_log') %></span>
+      </span>
+      <span class="flex items-center justify-center space-x-2 hidden" data-target="download-button.loadingButton">
+        <%= svg_icon('loader', class: 'w-6 h-6 animate-spin') %>
+        <span><%= t('downloading') %></span>
+      </span>
+    </download-button>
+  </li>
+</native-action>
