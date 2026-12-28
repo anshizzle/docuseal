@@ -23,7 +23,7 @@ module Tsesign
 
     config.active_support.message_serializer = :json
 
-    config.autoload_lib(ignore: %w[assets tasks puma])
+    config.autoload_lib(ignore: %w[assets tasks puma tsesign.rb])
 
     config.active_storage.routes_prefix = ''
 
