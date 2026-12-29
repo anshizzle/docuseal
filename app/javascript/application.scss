@@ -4,6 +4,14 @@
 @import "tailwindcss/components";
 @import "tailwindcss/utilities";
 
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Oswald', ui-sans-serif, system-ui, sans-serif;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+}
+
 a[href],
 input[type='checkbox'],
 input[type='submit'],
@@ -56,7 +64,7 @@ button[disabled] .enabled, button.btn-disabled .enabled {
 }
 
 .base-button {
-  @apply btn btn-neutral text-white text-base;
+  @apply btn btn-secondary text-white text-base;
 }
 
 .white-button {
