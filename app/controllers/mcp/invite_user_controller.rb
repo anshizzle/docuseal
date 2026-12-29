@@ -38,6 +38,8 @@ module Mcp
     }.freeze
 
     def call
+      authorize!(:create, User.new(account_id: current_user.account_id))
+
       return render_tool_error('Only admins can invite users') unless current_user.role == User::ADMIN_ROLE
 
       email = mcp_params['email'].to_s.strip.downcase
@@ -73,8 +75,6 @@ module Mcp
         role:,
         password: SecureRandom.hex
       )
-
-      authorize!(:create, user)
 
       if user.save
         UserMailer.invitation_email(user).deliver_later!
