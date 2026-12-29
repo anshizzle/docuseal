@@ -150,24 +150,6 @@
         <IconInputCheck class="w-4 h-4" />
         <span>{{ t('validation') }}</span>
       </button>
-      <ContextSubmenu
-        v-if="showPaymentSettings"
-        class="field-settings-currency"
-        :icon="IconCash"
-        :label="t('currency')"
-        :options="currencyOptions"
-        :model-value="currentCurrency"
-        @select="handleSelectCurrency"
-      />
-      <ContextSubmenu
-        v-if="showPaymentSettings"
-        class="field-settings-price"
-        :icon="IconCoins"
-        :label="t('price')"
-        :options="priceTypeOptions"
-        :model-value="currentPriceType"
-        @select="handleSelectPriceType"
-      />
       <button
         v-if="showFont"
         class="field-settings-font w-full px-2 py-1 rounded-md hover:bg-neutral-100 flex items-center space-x-2 text-sm"
@@ -208,7 +190,7 @@
         <span>{{ t('formula') }}</span>
       </button>
       <hr
-        v-if="(showFont || showDescription || showCondition || showFormula || showPaymentSettings)"
+        v-if="(showFont || showDescription || showCondition || showFormula)"
         class="my-1 border-neutral-200"
       >
       <button
@@ -462,36 +444,17 @@
         >
       </div>
     </ContextModal>
-    <ContextModal
-      v-if="isShowPaymentLinkModal"
-      :title="`${t('payment_link')} - ${modalFieldName}`"
-      :modal-container-el="modalContainerEl"
-      @close="closeValidationModal"
-      @save="savePaymentLink"
-    >
-      <div>
-        <input
-          id="payment_link_value"
-          v-model="paymentLinkValue"
-          dir="auto"
-          type="text"
-          class="base-input !text-base w-full"
-          placeholder="plink_XXXXX"
-        >
-      </div>
-    </ContextModal>
   </div>
 </template>
 
 <script>
-import { IconCopy, IconTrashX, IconTypography, IconInfoCircle, IconRouteAltLeft, IconMathFunction, IconAdjustmentsHorizontal, IconInputCheck, IconDots, IconNewSection, IconForms, IconId, IconCash, IconCoins } from '@tabler/icons-vue'
+import { IconCopy, IconTrashX, IconTypography, IconInfoCircle, IconRouteAltLeft, IconMathFunction, IconAdjustmentsHorizontal, IconInputCheck, IconDots, IconNewSection, IconForms, IconId } from '@tabler/icons-vue'
 import { defineAsyncComponent } from 'vue'
 import Field from './field'
 import FieldType from './field_type.vue'
 import FieldSettings from './field_settings.vue'
 import ContextSubmenu from './field_context_submenu.vue'
 import ContextModal from './field_context_modal.vue'
-import { stripeConnectedRef } from './payment_settings'
 
 export default {
   name: 'FieldContextMenu',
@@ -512,7 +475,7 @@ export default {
     ContextSubmenu,
     ContextModal
   },
-  inject: ['t', 'getFieldTypeIndex', 'template', 'withCustomFields', 'currencies', 'dateFormats', 'locale', 'withFormula', 'withConditions', 'nativePlatform'],
+  inject: ['t', 'getFieldTypeIndex', 'template', 'withCustomFields', 'dateFormats', 'locale', 'withFormula', 'withConditions', 'nativePlatform'],
   props: {
     contextMenu: {
       type: Object,
@@ -562,16 +525,13 @@ export default {
       isShowCustomValidationModal: false,
       isShowLengthValidationModal: false,
       isShowNumberRangeModal: false,
-      isShowPriceModal: false,
-      isShowPaymentLinkModal: false,
       customValidationPattern: '',
       customValidationMessage: '',
       lengthValidationMin: '',
       lengthValidationMax: '',
       numberRangeMin: '',
       numberRangeMax: '',
-      priceValue: '',
-      paymentLinkValue: ''
+      priceValue: ''
     }
   },
   computed: {
@@ -608,7 +568,7 @@ export default {
       return this.withCondition && (this.withConditions || !this.nativePlatform) && !['stamp', 'heading'].includes(this.field.type)
     },
     showFormula () {
-      return (this.field.type === 'number' || this.field.type === 'date' || this.field.type === 'payment' || !!this.field.preferences?.formula) && (this.withFormula || !this.nativePlatform)
+      return (this.field.type === 'number' || this.field.type === 'date' || !!this.field.preferences?.formula) && (this.withFormula || !this.nativePlatform)
     },
     showRequired () {
       return this.withRequired && !['phone', 'stamp', 'verification', 'strikethrough', 'heading'].includes(this.field.type)
@@ -699,49 +659,6 @@ export default {
         default: return null
       }
     },
-    showPaymentSettings () {
-      return this.field.type === 'payment'
-    },
-    defaultCurrencies () {
-      return ['USD', 'EUR', 'GBP', 'CAD', 'AUD']
-    },
-    currenciesList () {
-      return this.currencies?.length ? this.currencies : this.defaultCurrencies
-    },
-    currencyOptions () {
-      return this.currenciesList.map(c => ({ value: c, label: c }))
-    },
-    currentCurrency () {
-      return this.field.preferences?.currency || 'USD'
-    },
-    isStripeConnected: () => stripeConnectedRef.value,
-    priceTypeOptions () {
-      const options = [
-        { value: 'one_off', label: this.t('fixed') },
-        { value: 'formula', label: this.t('formula') }
-      ]
-
-      if (this.isStripeConnected) {
-        options.push({ value: 'payment_link', label: this.t('payment_link') })
-      }
-
-      return options
-    },
-    currentPriceType () {
-      if (this.field.preferences?.formula) {
-        return 'formula'
-      }
-
-      if ('payment_link_id' in (this.field.preferences || {})) {
-        return 'payment_link'
-      }
-
-      if (this.field.preferences?.price) {
-        return 'one_off'
-      }
-
-      return ''
-    },
     showDrawNewArea () {
       return !this.field.areas?.length || !['radio', 'multiple'].includes(this.field.type)
     },
@@ -772,8 +689,6 @@ export default {
     IconInputCheck,
     IconDots,
     IconId,
-    IconCash,
-    IconCoins,
     buildDefaultName: Field.methods.buildDefaultName,
     formatNumber: FieldSettings.methods.formatNumber,
     formatDate: FieldSettings.methods.formatDate,
@@ -949,52 +864,6 @@ export default {
       this.isShowCustomValidationModal = false
       this.isShowLengthValidationModal = false
       this.isShowNumberRangeModal = false
-      this.isShowPriceModal = false
-      this.isShowPaymentLinkModal = false
-    },
-    handleSelectCurrency (currency) {
-      this.field.preferences ||= {}
-      this.field.preferences.currency = currency
-
-      this.$emit('save')
-      this.$emit('close')
-    },
-    handleSelectPriceType (type) {
-      this.field.preferences ||= {}
-
-      if (type === 'one_off') {
-        this.priceValue = this.field.preferences.price || ''
-        this.isShowPriceModal = true
-      } else if (type === 'payment_link') {
-        this.paymentLinkValue = this.field.preferences.payment_link_id || ''
-        this.isShowPaymentLinkModal = true
-      } else if (type === 'formula') {
-        this.openFormulaModal()
-      }
-    },
-    savePrice () {
-      this.field.preferences ||= {}
-      this.field.preferences.price = this.priceValue
-
-      delete this.field.preferences.payment_link_id
-      delete this.field.preferences.formula
-
-      this.isShowPriceModal = false
-
-      this.$emit('save')
-      this.$emit('close')
-    },
-    savePaymentLink () {
-      this.field.preferences ||= {}
-      this.field.preferences.payment_link_id = this.paymentLinkValue
-
-      delete this.field.preferences.price
-      delete this.field.preferences.formula
-
-      this.isShowPaymentLinkModal = false
-
-      this.$emit('save')
-      this.$emit('close')
     },
     handleMoreSelect (value) {
       if (value === 'draw_new_area') {

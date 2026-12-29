@@ -34,8 +34,6 @@
               :template-id="template.id"
               :accept-file-types="acceptFileTypes"
               :authenticity-token="authenticityToken"
-              :with-google-drive="withGoogleDrive"
-              :google-drive-file-id="item.google_drive_file_id"
               :class="{ 'opacity-0 group-hover:opacity-100 has-[label:focus]:opacity-100': !withVisibleControls }"
               @click.stop
               @success="$emit('replace', { replaceSchemaItem: item, ...$event })"
@@ -154,18 +152,12 @@
       </div>
     </div>
     <div class="flex items-center gap-1 pb-2 pt-1.5 document-preview-name">
-      <GoogleDriveDocumentSettings
-        v-if="item.google_drive_file_id && withGoogleDrive"
-        :template-id="template.id"
-        :google-drive-file-id="item.google_drive_file_id"
-        @success="$emit('replace', { replaceSchemaItem: item, ...$event })"
-      />
-      <Contenteditable
+        <Contenteditable
         :model-value="item.name"
         :icon-width="16"
         :icon-inline="true"
-        :float-icon="!item.google_drive_file_id"
-        :hide-icon="!item.google_drive_file_id"
+        :float-icon="true"
+        :hide-icon="true"
         :editable="editable"
         class="mx-auto"
         @update:model-value="onUpdateName"
@@ -191,7 +183,6 @@ import Upload from './upload'
 import { IconRouteAltLeft, IconSortDescending2, IconDotsVertical, IconTrashX, IconBolt, IconInnerShadowTop, IconPencil } from '@tabler/icons-vue'
 import { defineAsyncComponent } from 'vue'
 import ReplaceButton from './replace'
-import GoogleDriveDocumentSettings from './google_drive_document_settings'
 import Field from './field'
 import FieldType from './field_type'
 import { v4 } from 'uuid'
@@ -204,7 +195,6 @@ export default {
     IconRouteAltLeft,
     ConditionsModal: defineAsyncComponent(() => import(/* webpackChunkName: "builder-components" */ './conditions_modal')),
     ReplaceButton,
-    GoogleDriveDocumentSettings,
     IconSortDescending2,
     IconDotsVertical,
     IconTrashX,
@@ -244,11 +234,6 @@ export default {
       type: Boolean,
       required: true,
       default: true
-    },
-    withGoogleDrive: {
-      type: Boolean,
-      required: false,
-      default: false
     },
     authenticityToken: {
       type: String,

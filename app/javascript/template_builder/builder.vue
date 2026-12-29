@@ -45,7 +45,6 @@
           :document="sortedDocuments[index]"
           :accept-file-types="acceptFileTypes"
           :with-replace-button="withUploadButton"
-          :with-google-drive="withGoogleDrive"
           :authenticity-token="authenticityToken"
           :editable="editable"
           :dynamic-documents="dynamicDocuments"
@@ -71,7 +70,6 @@
           v-if="withUploadButton"
           :accept-file-types="acceptFileTypes"
           :authenticity-token="authenticityToken"
-          :with-google-drive="withGoogleDrive"
           :template-id="template.id"
           @success="updateFromUpload"
         />
@@ -536,7 +534,6 @@
           :data-document-uuid="item.attachment_uuid"
           :accept-file-types="acceptFileTypes"
           :with-replace-button="withUploadButton"
-          :with-google-drive="withGoogleDrive"
           :authenticity-token="authenticityToken"
           :editable="editable"
           :dynamic-documents="dynamicDocuments"
@@ -561,8 +558,7 @@
             ref="upload"
             :accept-file-types="acceptFileTypes"
             :authenticity-token="authenticityToken"
-            :with-google-drive="withGoogleDrive"
-            :template-id="template.id"
+              :template-id="template.id"
             @success="updateFromUpload"
           />
           <button
@@ -612,8 +608,6 @@
               v-if="withUploadButton"
               :template-id="template.id"
               :accept-file-types="acceptFileTypes"
-              :with-google-drive="withGoogleDrive"
-              @click-google-drive="$refs.upload.openGoogleDriveModal()"
               @success="updateFromUpload"
             />
             <button
@@ -1022,7 +1016,6 @@ export default {
       redo: this.redo,
       t: this.t,
       assignDropAreaSize: this.assignDropAreaSize,
-      currencies: this.currencies,
       locale: this.locale,
       baseFetch: this.baseFetch,
       fieldTypes: this.fieldTypes,
@@ -1031,11 +1024,6 @@ export default {
       withPhone: this.withPhone,
       withVerification: this.withVerification,
       withKba: this.withKba,
-      withPayment: this.withPayment,
-      isStripeConnected: this.isStripeConnected,
-      withStripe: this.withStripe,
-      withPaypal: this.withPaypal,
-      isPaypalConnected: this.isPaypalConnected,
       withFormula: this.withFormula,
       withConditions: this.withConditions,
       nativePlatform: this.nativePlatform,
@@ -1176,11 +1164,6 @@ export default {
       required: false,
       default: 'text'
     },
-    currencies: {
-      type: Array,
-      required: false,
-      default: () => []
-    },
     fieldTypes: {
       type: Array,
       required: false,
@@ -1317,42 +1300,12 @@ export default {
       required: false,
       default: null
     },
-    withPayment: {
-      type: Boolean,
-      required: false,
-      default: false
-    },
-    isStripeConnected: {
-      type: Boolean,
-      required: false,
-      default: false
-    },
-    withStripe: {
-      type: Boolean,
-      required: false,
-      default: true
-    },
-    withPaypal: {
-      type: Boolean,
-      required: false,
-      default: false
-    },
-    isPaypalConnected: {
-      type: Boolean,
-      required: false,
-      default: false
-    },
     withFormula: {
       type: Boolean,
       required: false,
       default: false
     },
     withConditions: {
-      type: Boolean,
-      required: false,
-      default: false
-    },
-    withGoogleDrive: {
       type: Boolean,
       required: false,
       default: false
@@ -1545,7 +1498,7 @@ export default {
       }, {})
     },
     formulaValuesIndex () {
-      const formulaFields = this.template.fields.filter((f) => f.preferences?.formula && f.type !== 'payment' && this.hasFormulaDependencyValue(f))
+      const formulaFields = this.template.fields.filter((f) => f.preferences?.formula && this.hasFormulaDependencyValue(f))
 
       if (!formulaFields.length) return {}
 
@@ -3695,8 +3648,7 @@ export default {
     onDocumentReplace (data) {
       const { replaceSchemaItem, schema, documents } = data
       const isReplacingDynamicDocument = !!replaceSchemaItem.dynamic
-      // eslint-disable-next-line camelcase
-      const { google_drive_file_id, dynamic, ...cleanedReplaceSchemaItem } = replaceSchemaItem
+      const { dynamic, ...cleanedReplaceSchemaItem } = replaceSchemaItem
 
       this.template.schema.splice(this.template.schema.indexOf(replaceSchemaItem), 1, { ...cleanedReplaceSchemaItem, ...schema[0] })
       this.template.documents.push(...documents)

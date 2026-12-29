@@ -94,61 +94,7 @@
               :stroke-width="1.6"
             />
           </button>
-          <PaymentSettings
-            v-if="field.type === 'payment'"
-            :field="field"
-            :background-color="dropdownBgColor"
-            :with-custom-fields="withCustomFields"
-            @click-condition="openConditionsModal"
-            @click-description="openDescriptionModal"
-            @add-custom-field="$emit('add-custom-field', $event)"
-            @click-formula="openFormulaModal"
-            @save="$emit('save')"
-          >
-            <template
-              v-if="isMobile"
-              #default
-            >
-              <label
-                tabindex="0"
-                :title="t('settings')"
-                class="cursor-pointer flex items-center pr-0.5 py-2 -my-2 pl-2 -ml-2"
-                :class="iconColorClass"
-                @touchstart="onHandleTouchstart"
-                @touchmove="onHandleTouchmove"
-                @touchend="onHandleTouchend"
-                @touchcancel="onHandleTouchend"
-                @mousedown="dropdownWasOpen = $event.currentTarget.parentElement.contains($event.currentTarget.getRootNode().activeElement)"
-                @click="dropdownWasOpen && closeDropdown()"
-              >
-                <IconDotsVertical
-                  :width="18"
-                  :height="18"
-                  :stroke-width="1.6"
-                />
-              </label>
-            </template>
-            <template #menu>
-              <li
-                v-if="isMobile"
-                class="field-settings-remove"
-              >
-                <a
-                  href="#"
-                  class="text-sm py-1 px-2 text-red-600"
-                  @click.prevent="$emit('remove', field)"
-                >
-                  <IconTrashX
-                    :width="20"
-                    :stroke-width="1.6"
-                  />
-                  {{ t('remove') }}
-                </a>
-              </li>
-            </template>
-          </PaymentSettings>
           <span
-            v-else
             class="dropdown dropdown-end field-settings-dropdown"
             @mouseenter="renderDropdown = true"
             @touchstart="renderDropdown = true"
@@ -408,7 +354,6 @@ export default {
     IconSettings,
     IconDotsVertical,
     FieldSettings: defineAsyncComponent(() => import(/* webpackChunkName: "builder-components" */ './field_settings')),
-    PaymentSettings: defineAsyncComponent(() => import(/* webpackChunkName: "builder-components" */ './payment_settings')),
     IconChevronDown,
     IconNewSection,
     FormulaModal: defineAsyncComponent(() => import(/* webpackChunkName: "builder-components" */ './formula_modal')),
@@ -583,23 +528,12 @@ export default {
       }
     },
     buildDefaultName (field) {
-      if (field.type === 'payment' && field.preferences?.price && !field.preferences?.formula) {
-        const { price, currency } = field.preferences || {}
+      const typeIndex = this.getFieldTypeIndex(field)
 
-        const formattedPrice = new Intl.NumberFormat([], {
-          style: 'currency',
-          currency
-        }).format(price)
-
-        return `${this.fieldNames[field.type]} ${formattedPrice}`
+      if (field.type === 'heading' || field.type === 'strikethrough') {
+        return `${this.fieldNames[field.type]} ${typeIndex + 1}`
       } else {
-        const typeIndex = this.getFieldTypeIndex(field)
-
-        if (field.type === 'heading' || field.type === 'strikethrough') {
-          return `${this.fieldNames[field.type]} ${typeIndex + 1}`
-        } else {
-          return `${this.fieldLabels[field.type]} ${typeIndex + 1}`
-        }
+        return `${this.fieldLabels[field.type]} ${typeIndex + 1}`
       }
     },
     onNameFocus (e) {

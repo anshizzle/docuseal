@@ -314,9 +314,6 @@
                   <%= button_to button_title(title: submitter.sent_at? ? t('re_send_email') : t('send_email'), disabled_with: t('sending')), submitter_send_email_index_path(submitter), class: 'btn btn-sm btn-primary w-full' %>
                 </div>
               <% end %>
-              <% if signed_in? && submitter && submitter.phone && !submitter.completed_at && !@submission.completed_at? && !@submission.archived_at? && !@submission.template&.archived_at? && can?(:update, @submission) && !@submission.expired? && !submitter.declined_at? %>
-                <%= render 'submissions/send_sms_button', submitter: %>
-              <% end %>
               <% if signed_in? && submitter && !submitter.viewer? && !submitter.completed_at? && !@submission.completed_at? && !@submission.archived_at? && !@submission.template&.archived_at? && can?(:create, @submission) && !@submission.expired? && !submitter.declined_at? %>
                 <div class="mt-2 mb-1">
                   <a class="btn btn-sm btn-primary w-full" target="_blank" href="<%= submit_form_path(slug: submitter.slug) %>">
@@ -351,7 +348,7 @@
                   <% elsif field['type'].in?(['image', 'stamp', 'kba']) && attachments_index[value].image? %>
                     <% img_height = attachments_index[value].metadata['height'] %>
                     <img class="object-contain mx-auto" style="<%= 'max-' if img_height %>height: 200px" height="<%= img_height %>" width="<%= attachments_index[value].metadata['width'] %>" src="<%= attachments_index[value].url(time: service_url_time) %>" loading="lazy" alt="<%= field['name'] || field['title'] || field['type'] %>">
-                  <% elsif field['type'].in?(['file', 'payment', 'image']) %>
+                  <% elsif field['type'].in?(['file', 'image']) %>
                     <div class="flex flex-col justify-center">
                       <% Array.wrap(value).each do |val| %>
                         <a target="_blank" class="flex items-center space-x-1" href="<%= attachments_index[val].url %>">

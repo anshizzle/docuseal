@@ -249,13 +249,7 @@ export default {
         alert(this.t('some_fields_are_missing_in_the_formula'))
       } else {
         this.field.preferences.formula = normalizedFormula
-
-        if (this.field.type === 'payment') {
-          delete this.field.preferences.price
-          delete this.field.preferences.payment_link_id
-        } else {
-          this.field.readonly = !!normalizedFormula
-        }
+        this.field.readonly = !!normalizedFormula
 
         this.$emit('save')
 

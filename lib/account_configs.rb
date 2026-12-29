@@ -24,7 +24,7 @@ module AccountConfigs
 
   def find_or_initialize_for_key(account, key)
     find_for_account(account, key) ||
-      account.account_configs.new(key:, value: AccountConfig::DEFAULT_VALUES[key]&.call)
+      account.account_configs.new(key:)
   end
 
   def find_for_account(account, key)

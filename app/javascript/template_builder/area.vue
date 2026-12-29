@@ -339,7 +339,7 @@ export default {
       return !this.inputMode || this.conditionalFieldIndex[this.field.uuid] !== false
     },
     displayValue () {
-      if (this.field.preferences?.formula && this.field.type !== 'payment') {
+      if (this.field.preferences?.formula) {
         const computed = this.formulaValuesIndex[this.field.uuid]
 
         if (computed != null) {

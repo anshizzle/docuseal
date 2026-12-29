@@ -37,8 +37,8 @@
     </div>
   <% end %>
 </div>
-<% config = AccountConfigs.find_or_initialize_for_key(current_account, AccountConfig::SUBMITTER_INVITATION_EMAIL_KEY) %>
-<% view_config = AccountConfigs.find_or_initialize_for_key(current_account, AccountConfig::SUBMITTER_VIEW_INVITATION_EMAIL_KEY) %>
+<% config = AccountConfigs.find_or_initialize_for_key(current_account, 'submitter_invitation_email') %>
+<% view_config = AccountConfigs.find_or_initialize_for_key(current_account, 'submitter_view_invitation_email') %>
 <% config_body = (config.value['body_type'] == 'html' && config.value['html_body'].presence) || config.value['body'] %>
 <% view_template_subject = template&.preferences&.dig('invitation_view_email_subject').presence %>
 <% view_template_body = template&.preferences&.dig('invitation_view_email_body').presence %>
@@ -67,7 +67,7 @@
       </div>
       <div class="form-control">
         <%= f.label :message, t('body'), class: 'label' %>
-        <% body_variables = AccountConfig::EMAIL_VARIABLES[AccountConfig::SUBMITTER_INVITATION_EMAIL_KEY] %>
+        <% body_variables = %w[template.name submitter.link account.name] %>
         <%= render 'personalization_settings/email_body_editor', name: f.field_name(:body), value: local_assigns[:submitter_email_message]&.normalized_body.presence || (is_edit_viewer ? view_template_body : nil) || submitter_preferences_index.dig(local_assigns[:submitter]&.uuid, 'request_email_body').presence || (is_edit_viewer ? view_config.value['body'] : default_body), variables: body_variables %>
         <% if !local_assigns.fetch(:disable_save_as_default_template_option, false) && config.value['body_type'] != 'html' && template && can?(:update, template) %>
           <label for="<%= uuid = SecureRandom.uuid %>" class="flex items-center cursor-pointer">

@@ -21,11 +21,6 @@
 #  fk_rails_...  (account_id => accounts.id)
 #
 class AccountConfig < ApplicationRecord
-  SUBMITTER_INVITATION_EMAIL_KEY = 'submitter_invitation_email'
-  SUBMITTER_VIEW_INVITATION_EMAIL_KEY = 'submitter_view_invitation_email'
-  SUBMITTER_INVITATION_REMINDER_EMAIL_KEY = 'submitter_invitation_reminder_email'
-  SUBMITTER_COMPLETED_EMAIL_KEY = 'submitter_completed_email'
-  SUBMITTER_DOCUMENTS_COPY_EMAIL_KEY = 'submitter_documents_copy_email'
   BCC_EMAILS = 'bcc_emails'
   FORCE_MFA = 'force_mfa'
   ALLOW_TYPED_SIGNATURE = 'allow_typed_signature'
@@ -35,14 +30,11 @@ class AccountConfig < ApplicationRecord
   ALLOW_TO_PARTIAL_DOWNLOAD_KEY = 'allow_to_partial_download'
   SUBMITTER_REMINDERS = 'submitter_reminders'
   ENFORCE_SIGNING_ORDER_KEY = 'enforce_signing_order'
-  FORM_COMPLETED_BUTTON_KEY = 'form_completed_button'
-  FORM_COMPLETED_MESSAGE_KEY = 'form_completed_message'
   FORM_WITH_CONFETTI_KEY = 'form_with_confetti'
   FORM_PREFILL_SIGNATURE_KEY = 'form_prefill_signature'
   ESIGNING_PREFERENCE_KEY = 'esigning_preference'
   DOWNLOAD_LINKS_AUTH_KEY = 'download_links_auth'
   DOWNLOAD_LINKS_EXPIRE_KEY = 'download_links_expire'
-  FORCE_SSO_AUTH_KEY = 'force_sso_auth'
   FLATTEN_RESULT_PDF_KEY = 'flatten_result_pdf'
   ROTATE_INCREMENTAL_PDF_KEY = 'rotate_incremental_pdf'
   WITH_SIGNATURE_ID = 'with_signature_id'
@@ -62,49 +54,7 @@ class AccountConfig < ApplicationRecord
   TEMPLATE_CUSTOM_FIELDS_KEY = 'template_custom_fields'
   TEMPLATE_DATE_FORMATS_KEY = 'template_date_formats'
   TEMPLATE_BUILDER_AUTOSAVE_KEY = 'template_builder_autosave'
-  POLICY_LINKS_KEY = 'policy_links'
   ENABLE_MCP_KEY = 'enable_mcp'
-
-  EMAIL_VARIABLES = {
-    SUBMITTER_INVITATION_EMAIL_KEY => %w[template.name submitter.link account.name].freeze,
-    SUBMITTER_VIEW_INVITATION_EMAIL_KEY => %w[template.name submitter.link account.name].freeze,
-    SUBMITTER_COMPLETED_EMAIL_KEY => %w[template.name submission.submitters submission.link].freeze,
-    SUBMITTER_INVITATION_REMINDER_EMAIL_KEY => %w[template.name submitter.link account.name].freeze,
-    SUBMITTER_DOCUMENTS_COPY_EMAIL_KEY => %w[template.name documents.link account.name].freeze
-  }.freeze
-
-  DEFAULT_VALUES = {
-    SUBMITTER_INVITATION_EMAIL_KEY => lambda {
-      {
-        'subject' => I18n.t(:you_are_invited_to_sign_a_document),
-        'body' => I18n.t(:submitter_invitation_email_sign_body)
-      }
-    },
-    SUBMITTER_VIEW_INVITATION_EMAIL_KEY => lambda {
-      {
-        'subject' => I18n.t(:you_are_invited_to_view_a_document),
-        'body' => I18n.t(:submitter_invitation_email_view_body)
-      }
-    },
-    SUBMITTER_INVITATION_REMINDER_EMAIL_KEY => lambda {
-      {
-        'subject' => I18n.t(:you_are_invited_to_sign_a_document),
-        'body' => I18n.t(:submitter_invitation_email_sign_body)
-      }
-    },
-    SUBMITTER_COMPLETED_EMAIL_KEY => lambda {
-      {
-        'subject' => I18n.t(:template_name_has_been_completed_by_submitters),
-        'body' => I18n.t(:submitter_completed_email_body)
-      }
-    },
-    SUBMITTER_DOCUMENTS_COPY_EMAIL_KEY => lambda {
-      {
-        'subject' => I18n.t(:your_document_copy),
-        'body' => I18n.t(:submitter_documents_copy_email_body)
-      }
-    }
-  }.freeze
 
   belongs_to :account
 

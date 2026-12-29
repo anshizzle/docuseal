@@ -147,41 +147,6 @@
         </li>
       </ul>
     </span>
-    <PaymentSettings
-      v-else-if="isMobile && editable && field.type === 'payment'"
-      class="-ml-1"
-      :field="field"
-      :with-force-open="false"
-      :background-color="'white'"
-      :menu-classes="'rounded-t-none pt-1'"
-      @click-condition="openConditionsModal"
-      @click-description="openDescriptionModal"
-      @click-formula="openFormulaModal"
-    >
-      <label
-        tabindex="0"
-        :title="t('settings')"
-        class="cursor-pointer flex items-center pr-0.5"
-        style="height: 24px"
-      >
-        <IconDotsVertical class="w-5 h-5" />
-      </label>
-      <template #menu>
-        <li class="field-settings-remove">
-          <a
-            href="#"
-            class="text-sm py-1 px-2 text-red-600"
-            @click.prevent="$emit('remove')"
-          >
-            <IconTrashX
-              :width="20"
-              :stroke-width="1.6"
-            />
-            {{ t('remove') }}
-          </a>
-        </li>
-      </template>
-    </PaymentSettings>
     <button
       v-else-if="editable && !isShowControls"
       class="pr-1"
@@ -258,7 +223,6 @@ export default {
     IconTrashX,
     FieldType,
     FieldSettings: defineAsyncComponent(() => import(/* webpackChunkName: "builder-components" */ './field_settings')),
-    PaymentSettings: defineAsyncComponent(() => import(/* webpackChunkName: "builder-components" */ './payment_settings')),
     FormulaModal: defineAsyncComponent(() => import(/* webpackChunkName: "builder-components" */ './formula_modal')),
     FontModal: defineAsyncComponent(() => import(/* webpackChunkName: "builder-components" */ './font_modal')),
     IconDotsVertical,
@@ -350,7 +314,7 @@ export default {
       return this.isSettingsFocus || this.isSelectInput || (this.isValueInput && this.field.type !== 'heading') || (this.isNameFocus && !['checkbox', 'phone'].includes(this.field.type))
     },
     isShowSettingsMenu () {
-      if (this.field.type === 'payment' || this.isValueInput) return false
+      if (this.isValueInput) return false
       if (this.isMobile) return this.editable
 
       return this.isShowControls

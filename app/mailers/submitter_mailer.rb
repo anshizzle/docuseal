@@ -24,7 +24,7 @@ class SubmitterMailer < ApplicationMailer
                template_submitters_index.dig(@submitter.uuid, 'request_email_subject').presence ||
                @submitter.template&.preferences&.dig('request_email_subject').presence
 
-    @email_config = AccountConfigs.find_for_account(@current_account, AccountConfig::SUBMITTER_INVITATION_EMAIL_KEY)
+    @email_config = AccountConfigs.find_for_account(@current_account, 'submitter_invitation_email')
     @body ||= fetch_config_email_body(@email_config, @submitter)
 
     assign_message_metadata('submitter_invitation', @submitter)
@@ -63,7 +63,7 @@ class SubmitterMailer < ApplicationMailer
                @submitter.template&.preferences&.dig('invitation_view_email_subject').presence ||
                template_submitters_index.dig(@submitter.uuid, 'request_email_subject').presence
 
-    @email_config = AccountConfigs.find_for_account(@current_account, AccountConfig::SUBMITTER_VIEW_INVITATION_EMAIL_KEY)
+    @email_config = AccountConfigs.find_for_account(@current_account, 'submitter_view_invitation_email')
     @body ||= fetch_config_email_body(@email_config, @submitter)
 
     assign_message_metadata('submitter_view_invitation', @submitter)
@@ -92,7 +92,7 @@ class SubmitterMailer < ApplicationMailer
 
     template_preferences = @submission.template&.preferences || {}
 
-    @email_config = AccountConfigs.find_for_account(@current_account, AccountConfig::SUBMITTER_COMPLETED_EMAIL_KEY)
+    @email_config = AccountConfigs.find_for_account(@current_account, 'submitter_completed_email')
 
     add_completed_email_attachments!(
       submitter,
@@ -146,7 +146,7 @@ class SubmitterMailer < ApplicationMailer
 
     template_preferences = @submitter.template&.preferences || {}
 
-    @email_config = AccountConfigs.find_for_account(@current_account, AccountConfig::SUBMITTER_DOCUMENTS_COPY_EMAIL_KEY)
+    @email_config = AccountConfigs.find_for_account(@current_account, 'submitter_documents_copy_email')
 
     add_completed_email_attachments!(
       submitter,
@@ -240,7 +240,7 @@ class SubmitterMailer < ApplicationMailer
     end
 
     if with_documents
-      file_fields = submitter.submission.template_fields.select { |e| e['type'].in?(%w[file payment]) }
+      file_fields = submitter.submission.template_fields.select { |e| e['type'] == 'file' }
 
       if file_fields.pluck('submitter_uuid').uniq.size == 1
         storage_attachments =

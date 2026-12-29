@@ -2,9 +2,7 @@
 
 module Submitters
   module FormConfigs
-    DEFAULT_KEYS = [AccountConfig::FORM_COMPLETED_BUTTON_KEY,
-                    AccountConfig::FORM_COMPLETED_MESSAGE_KEY,
-                    AccountConfig::FORM_WITH_CONFETTI_KEY,
+    DEFAULT_KEYS = [AccountConfig::FORM_WITH_CONFETTI_KEY,
                     AccountConfig::FORM_PREFILL_SIGNATURE_KEY,
                     AccountConfig::WITH_SIGNATURE_ID,
                     AccountConfig::ALLOW_TO_DECLINE_KEY,
@@ -19,15 +17,13 @@ module Submitters
                     AccountConfig::WITH_TIMESTAMP_SECONDS_KEY,
                     AccountConfig::WITH_SIGNATURE_ID_REASON_KEY,
                     AccountConfig::WITH_SIGNATURE_ID_COMPLETED_AT_KEY,
-                    *(Tsesign.multitenant? ? [] : [AccountConfig::POLICY_LINKS_KEY])].freeze
+                    ].freeze
 
     module_function
 
     def call(submitter, keys = [])
       configs = submitter.submission.account.account_configs.where(key: DEFAULT_KEYS + keys)
 
-      completed_button = find_safe_value(configs, AccountConfig::FORM_COMPLETED_BUTTON_KEY) || {}
-      completed_message = find_safe_value(configs, AccountConfig::FORM_COMPLETED_MESSAGE_KEY) || {}
       with_typed_signature = find_safe_value(configs, AccountConfig::ALLOW_TYPED_SIGNATURE) != false
       with_confetti = find_safe_value(configs, AccountConfig::FORM_WITH_CONFETTI_KEY) == true
       prefill_signature = find_safe_value(configs, AccountConfig::FORM_PREFILL_SIGNATURE_KEY) != false
@@ -44,11 +40,10 @@ module Submitters
       with_signature_id_completed_at =
         find_safe_value(configs, AccountConfig::WITH_SIGNATURE_ID_COMPLETED_AT_KEY) == true
       with_field_labels = find_safe_value(configs, AccountConfig::WITH_FIELD_LABELS_KEY) != false
-      policy_links = find_safe_value(configs, AccountConfig::POLICY_LINKS_KEY)
 
-      attrs = { completed_button:, with_typed_signature:, with_confetti:,
+      attrs = { with_typed_signature:, with_confetti:,
                 reuse_signature:, with_decline:, with_delegate:, with_partial_download:,
-                policy_links:, enforce_signing_order:, completed_message:,
+                enforce_signing_order:,
                 require_signing_reason:, prefill_signature:, with_submitter_timezone:,
                 with_signature_id_reason:, with_signature_id:, with_field_labels:, with_timestamp_seconds:,
                 with_signature_id_completed_at: }

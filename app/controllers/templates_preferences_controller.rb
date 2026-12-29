@@ -4,14 +4,14 @@ class TemplatesPreferencesController < ApplicationController
   load_and_authorize_resource :template
 
   RESETTABLE_PREFERENCE_KEYS = {
-    AccountConfig::SUBMITTER_INVITATION_EMAIL_KEY => %w[request_email_subject request_email_body submitters],
-    AccountConfig::SUBMITTER_VIEW_INVITATION_EMAIL_KEY => %w[invitation_view_email_subject
-                                                             invitation_view_email_body],
-    AccountConfig::SUBMITTER_INVITATION_REMINDER_EMAIL_KEY => %w[invitation_reminder_email_subject
-                                                                 invitation_reminder_email_body],
-    AccountConfig::SUBMITTER_DOCUMENTS_COPY_EMAIL_KEY => %w[documents_copy_email_subject documents_copy_email_body],
-    AccountConfig::SUBMITTER_COMPLETED_EMAIL_KEY => %w[completed_notification_email_subject
-                                                       completed_notification_email_body]
+    'submitter_invitation_email' => %w[request_email_subject request_email_body submitters],
+    'submitter_view_invitation_email' => %w[invitation_view_email_subject
+                                            invitation_view_email_body],
+    'submitter_invitation_reminder_email' => %w[invitation_reminder_email_subject
+                                                invitation_reminder_email_body],
+    'submitter_documents_copy_email' => %w[documents_copy_email_subject documents_copy_email_body],
+    'submitter_completed_email' => %w[completed_notification_email_subject
+                                      completed_notification_email_body]
   }.freeze
 
   def show

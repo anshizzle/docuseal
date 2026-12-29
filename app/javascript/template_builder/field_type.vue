@@ -30,7 +30,7 @@
         v-for="(icon, type) in fieldIconsSorted"
         :key="type"
       >
-        <li v-if="fieldTypes.includes(type) || ((withPhone || type != 'phone') && (withPayment || type != 'payment') && (withVerification || type != 'verification') && (withKba || type != 'kba'))">
+        <li v-if="fieldTypes.includes(type) || ((withPhone || type != 'phone') && (withVerification || type != 'verification') && (withKba || type != 'kba'))">
           <a
             href="#"
             class="text-sm py-1 px-2"
@@ -51,11 +51,11 @@
 </template>
 
 <script>
-import { IconTextSize, IconWritingSign, IconCalendarEvent, IconPhoto, IconCheckbox, IconPaperclip, IconSelect, IconCircleDot, IconChecks, IconColumns3, IconPhoneCheck, IconLetterCaseUpper, IconCreditCard, IconRubberStamp, IconSquareNumber1, IconHeading, IconId, IconCalendarCheck, IconStrikethrough, IconUserScan } from '@tabler/icons-vue'
+import { IconTextSize, IconWritingSign, IconCalendarEvent, IconPhoto, IconCheckbox, IconPaperclip, IconSelect, IconCircleDot, IconChecks, IconColumns3, IconPhoneCheck, IconLetterCaseUpper, IconRubberStamp, IconSquareNumber1, IconHeading, IconId, IconCalendarCheck, IconStrikethrough, IconUserScan } from '@tabler/icons-vue'
 
 export default {
   name: 'FiledTypeDropdown',
-  inject: ['withPhone', 'withPayment', 'withVerification', 'withKba', 't', 'fieldTypes'],
+  inject: ['withPhone', 'withVerification', 'withKba', 't', 'fieldTypes'],
   props: {
     modelValue: {
       type: String,
@@ -112,7 +112,6 @@ export default {
         radio: this.t('radio'),
         cells: this.t('cells'),
         stamp: this.t('stamp'),
-        payment: this.t('payment'),
         phone: this.t('phone'),
         verification: this.t('verify_id'),
         kba: this.t('kba')
@@ -133,7 +132,6 @@ export default {
         radio: this.t('radio_field'),
         cells: this.t('cells_field'),
         stamp: this.t('stamp_field'),
-        payment: this.t('payment_field'),
         phone: this.t('phone_field'),
         verification: this.t('verify_id'),
         kba: this.t('kba')
@@ -157,7 +155,6 @@ export default {
         select: IconSelect,
         cells: IconColumns3,
         stamp: IconRubberStamp,
-        payment: IconCreditCard,
         phone: IconPhoneCheck,
         verification: IconId,
         kba: IconUserScan

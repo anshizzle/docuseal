@@ -51,7 +51,6 @@ import ReviewForm from './elements/review_form'
 import ShowOnValue from './elements/show_on_value'
 import ToggleClasses from './elements/toggle_classes'
 import AutosizeField from './elements/autosize_field'
-import GoogleDriveFilePicker from './elements/google_drive_file_picker'
 import OpenModal from './elements/open_modal'
 import BarChart from './elements/bar_chart'
 import ConfirmUpload from './elements/confirm_upload'
@@ -169,7 +168,6 @@ safeRegisterElement('review-form', ReviewForm)
 safeRegisterElement('show-on-value', ShowOnValue)
 safeRegisterElement('toggle-classes', ToggleClasses)
 safeRegisterElement('autosize-field', AutosizeField)
-safeRegisterElement('google-drive-file-picker', GoogleDriveFilePicker)
 safeRegisterElement('open-modal', OpenModal)
 safeRegisterElement('bar-chart', BarChart)
 safeRegisterElement('confirm-upload', ConfirmUpload)

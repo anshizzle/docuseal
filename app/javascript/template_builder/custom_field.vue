@@ -44,17 +44,8 @@
         <div
           class="flex items-center space-x-1"
         >
-          <PaymentSettings
-            v-if="field.type === 'payment' && !isNew"
-            :field="field"
-            :background-color="dropdownBgColor"
-            :with-condition="false"
-            :with-force-open="false"
-            @click-description="openDescriptionModal"
-            @click-formula="openFormulaModal"
-          />
           <span
-            v-else-if="!isNew"
+            v-if="!isNew"
             class="dropdown dropdown-end field-settings-dropdown"
             @mouseenter="renderDropdown = true"
             @touchstart="renderDropdown = true"
@@ -129,7 +120,7 @@
             />
           </button>
           <button
-            v-if="isNew || !isMobile || field.type === 'payment'"
+            v-if="isNew || !isMobile"
             class="relative group-hover:text-base-content pr-1 field-remove-button"
             :class="isNew ? 'text-base-content' : iconColorClass"
             :title="t('remove')"
@@ -197,7 +188,6 @@ export default {
     IconDotsVertical,
     IconCheck,
     FieldSettings: defineAsyncComponent(() => import(/* webpackChunkName: "builder-components" */ './field_settings')),
-    PaymentSettings: defineAsyncComponent(() => import(/* webpackChunkName: "builder-components" */ './payment_settings')),
     IconDrag,
     FormulaModal: defineAsyncComponent(() => import(/* webpackChunkName: "builder-components" */ './formula_modal')),
     FontModal: defineAsyncComponent(() => import(/* webpackChunkName: "builder-components" */ './font_modal')),

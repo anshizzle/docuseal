@@ -11,7 +11,6 @@
       >
         <span
           class="flex items-center space-x-2 w-full justify-center"
-          :class="{ 'pl-3': withGoogleDrive }"
         >
           <IconInnerShadowTop
             v-if="isLoading"
@@ -32,55 +31,12 @@
             {{ t('add_document') }}
           </span>
         </span>
-        <span
-          v-if="withGoogleDrive"
-          class="dropdown dropdown-end dropdown-top inline h-full"
-          style="width: 33px"
-        >
-          <label
-            tabindex="0"
-            class="flex items-center h-full cursor-pointer"
-          >
-            <IconChevronDown class="w-5 h-5 flex-shrink-0" />
-          </label>
-          <ul
-            tabindex="0"
-            :style="{ backgroundColor }"
-            class="dropdown-content p-2 mt-2 shadow menu text-base mb-1 rounded-box text-right !text-base-content"
-          >
-            <li>
-              <button
-                type="button"
-                @click="openGoogleDriveModal"
-              >
-                <IconBrandGoogleDrive class="w-5 h-5 flex-shrink-0" />
-                <span class="whitespace-nowrap text-sm normal-case font-medium">Google Drive</span>
-              </button>
-            </li>
-          </ul>
-        </span>
       </div>
     </label>
-    <GoogleDrivePickerModal
-      v-if="showGoogleDriveModal"
-      v-model:loading="isLoadingGoogleDrive"
-      :template-id="templateId"
-      :authenticity-token="authenticityToken"
-      :modal-container-el="modalContainerEl"
-      :reopen-after-auth="true"
-      @close="showGoogleDriveModal = false"
-      @picked="onGoogleDrivePicked"
-    />
     <form
       ref="form"
       class="hidden"
     >
-      <input
-        v-for="file in googleDriveFiles"
-        :key="file.id"
-        name="google_drive_file_ids[]"
-        :value="file.id"
-      >
       <input
         :id="inputId"
         ref="input"
@@ -95,8 +51,7 @@
 </template>
 
 <script>
-import { IconUpload, IconInnerShadowTop, IconChevronDown, IconBrandGoogleDrive } from '@tabler/icons-vue'
-import { defineAsyncComponent } from 'vue'
+import { IconUpload, IconInnerShadowTop } from '@tabler/icons-vue'
 
 function convertImage (sourceFile, targetType, quality) {
   return new Promise((resolve, reject) => {
@@ -169,12 +124,9 @@ export default {
   name: 'DocumentsUpload',
   components: {
     IconUpload,
-    IconInnerShadowTop,
-    IconChevronDown,
-    IconBrandGoogleDrive,
-    GoogleDrivePickerModal: defineAsyncComponent(() => import(/* webpackChunkName: "builder-components" */ './google_drive_picker_modal'))
+    IconInnerShadowTop
   },
-  inject: ['baseFetch', 't', 'backgroundColor'],
+  inject: ['baseFetch', 't'],
   props: {
     templateId: {
       type: [Number, String],
@@ -185,11 +137,6 @@ export default {
       required: false,
       default: ''
     },
-    withGoogleDrive: {
-      type: Boolean,
-      required: false,
-      default: false
-    },
     acceptFileTypes: {
       type: String,
       required: false,
@@ -199,52 +146,18 @@ export default {
   emits: ['success', 'error'],
   data () {
     return {
-      isLoading: false,
-      isLoadingGoogleDrive: true,
-      googleDriveFiles: [],
-      showGoogleDriveModal: false
+      isLoading: false
     }
   },
   computed: {
     inputId () {
       return 'el' + Math.random().toString(32).split('.')[1]
     },
-    queryParams () {
-      return new URLSearchParams(window.location.search)
-    },
     uploadUrl () {
       return `/templates/${this.templateId}/documents`
-    },
-    modalContainerEl () {
-      return this.$el.getRootNode().querySelector('#docuseal_modal_container')
-    }
-  },
-  mounted () {
-    if (this.queryParams.get('google_drive_open') === '1') {
-      this.openGoogleDriveModal()
-
-      window.history.replaceState({}, document.title, window.location.pathname)
     }
   },
   methods: {
-    openGoogleDriveModal () {
-      this.showGoogleDriveModal = true
-      this.isLoadingGoogleDrive = true
-    },
-    onGoogleDrivePicked (files) {
-      this.googleDriveFiles = files
-
-      this.$nextTick(() => {
-        this.upload({ path: `/templates/${this.templateId}/google_drive_documents` }).then((resp) => {
-          if (resp.ok) {
-            this.showGoogleDriveModal = false
-          }
-        }).finally(() => {
-          this.isLoadingGoogleDrive = false
-          this.googleDriveFiles = []
-        })
-      })
-    },
     async upload ({ path } = {}) {
       this.isLoading = true
 
@@ -289,10 +202,6 @@ export default {
                   this.isLoading = false
                 }
               })
-            } else if (data.status === 'google_drive_file_missing') {
-              alert(data.error)
-              this.$emit('error', data.error)
-              this.isLoading = false
             } else {
               this.$emit('error', data.error)
               this.isLoading = false

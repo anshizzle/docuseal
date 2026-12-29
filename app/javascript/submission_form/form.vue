@@ -560,23 +560,6 @@
             :default-value="submitter.phone"
             @focus="scrollIntoField(currentField)"
           />
-          <PaymentStep
-            v-else-if="currentField.type === 'payment'"
-            ref="currentStep"
-            :key="currentField.uuid"
-            v-model="values[currentField.uuid]"
-            :field="currentField"
-            :submitter-slug="submitterSlug"
-            :fields="formulaFields"
-            :fields-uuid-index="fieldsUuidIndex"
-            :values="values"
-            :readonly-values="readonlyFieldValues"
-            :fetch-options="fetchOptions"
-            :provider="paymentProvider"
-            @attached="attachments.push($event)"
-            @focus="scrollIntoField(currentField)"
-            @submit="!isSubmitting && submitStep()"
-          />
           <KbaStep
             v-else-if="currentField.type === 'kba'"
             ref="currentStep"
@@ -605,7 +588,7 @@
           />
         </div>
         <div
-          v-if="(currentField.type !== 'payment' && currentField.type !== 'verification' && currentField.type !== 'kba') || submittedValues[currentField.uuid]"
+          v-if="(currentField.type !== 'verification' && currentField.type !== 'kba') || submittedValues[currentField.uuid]"
           :class="currentField.type === 'signature' ? 'mt-2' : 'mt-4 md:mt-6'"
         >
           <button
@@ -707,7 +690,6 @@ import InitialsStep from './initials_step'
 import AttachmentStep from './attachment_step'
 import MultiSelectStep from './multi_select_step'
 import PhoneStep from './phone_step'
-import PaymentStep from './payment_step'
 import VerificationStep from './verification_step'
 import KbaStep from './kba_step'
 import TextStep from './text_step'
@@ -779,7 +761,6 @@ export default {
     FormulaFieldAreas,
     PhoneStep,
     MarkdownContent,
-    PaymentStep,
     IconArrowsDiagonalMinimize2,
     FormCompleted
   },
@@ -1054,11 +1035,6 @@ export default {
       required: false,
       default: ''
     },
-    paymentProvider: {
-      type: String,
-      required: false,
-      default: ''
-    },
     values: {
       type: Object,
       required: false,
@@ -1225,7 +1201,7 @@ export default {
     },
     formulaFieldsUuidIndex () {
       return this.fields.reduce((acc, f) => {
-        if (f.preferences?.formula && f.type !== 'payment') {
+        if (f.preferences?.formula) {
           acc[f.uuid] = f
         }
 
@@ -1352,7 +1328,7 @@ export default {
     formulaFields () {
       const cache = {}
 
-      return this.fields.filter((f) => f.preferences?.formula && f.type !== 'payment' && this.checkFieldConditions(f, cache) && this.checkFieldDocumentsConditions(f))
+      return this.fields.filter((f) => f.preferences?.formula && this.checkFieldConditions(f, cache) && this.checkFieldDocumentsConditions(f))
     },
     attachmentsIndex () {
       return this.attachments.reduce((acc, a) => {
@@ -1575,7 +1551,7 @@ export default {
       }
 
       const defaultValue = !field || isEmpty(field.default_value) ? null : field.default_value
-      const isFormulaField = !!field?.preferences?.formula && field.type !== 'payment'
+      const isFormulaField = !!field?.preferences?.formula
 
       if (isFormulaField && !this.isMathLoaded) {
         this.loadCalculator()
@@ -1798,7 +1774,7 @@ export default {
 
       const submitStepIndex = this.currentStep
 
-      const stepPromise = ['signature', 'phone', 'initials', 'payment', 'verification', 'kba'].includes(this.currentField.type)
+      const stepPromise = ['signature', 'phone', 'initials', 'verification', 'kba'].includes(this.currentField.type)
         ? this.$refs.currentStep.submit
         : () => Promise.resolve({})
 

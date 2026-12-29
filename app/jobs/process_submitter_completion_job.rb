@@ -124,7 +124,7 @@ class ProcessSubmitterCompletionJob
     user = submission.created_by_user || template.author
 
     copy_email_configs = AccountConfigs.find_or_initialize_for_key(submitter.account,
-                                                                   AccountConfig::SUBMITTER_DOCUMENTS_COPY_EMAIL_KEY)
+                                                                   'submitter_documents_copy_email')
 
     is_copy_email_enabled = documents_copy_email_enabled?(submitter, copy_email_configs)
 

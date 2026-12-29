@@ -28,21 +28,16 @@ class Ability
     # Unlock all features for self-hosted installs
     unless Tsesign.multitenant?
       can :manage, :bulk_send
-      can :manage, :sms_verification
       can :manage, :email_reminders
       can :manage, :resend_all
       can :manage, :event_log_download
       can :manage, :countless
       can :manage, :reply_to
-      can :manage, :personalization_advanced
-      can :manage, :personalization_restricted
-      can :manage, :custom_logo
       can :manage, :download_users
       can :manage, :tenants
       can :manage, :tenants_test
       can :manage, :disable_decline
       can :manage, :delegate_form
-      can :manage, :saml_sso
     end
   end
 end

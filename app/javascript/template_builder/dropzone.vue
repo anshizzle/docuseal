@@ -45,15 +45,6 @@
               <span class="font-medium">{{ t('click_to_upload') }}</span> {{ t('or_drag_and_drop_files') }}
             </template>
           </div>
-          <button
-            v-if="withGoogleDrive"
-            class="flex items-center text-sm mt-2 pointer-events-auto"
-            @click.stop.prevent="$emit('click-google-drive')"
-          >
-            <span>{{ t('or_add_from') }}</span>
-            <IconBrandGoogleDrive class="w-4 h-4 inline-block ml-1" />
-            <span class="ml-1 font-medium hover:underline">Google Drive</span>
-          </button>
         </div>
       </div>
       <form
@@ -76,7 +67,7 @@
 
 <script>
 import Upload from './upload'
-import { IconCloudUpload, IconFilePlus, IconFileSymlink, IconFiles, IconInnerShadowTop, IconBrandGoogleDrive } from '@tabler/icons-vue'
+import { IconCloudUpload, IconFilePlus, IconFileSymlink, IconFiles, IconInnerShadowTop } from '@tabler/icons-vue'
 
 export default {
   name: 'FileDropzone',
@@ -86,7 +77,6 @@ export default {
     IconInnerShadowTop,
     IconFileSymlink,
     IconFiles,
-    IconBrandGoogleDrive
   },
   inject: ['baseFetch', 't', 'isMobile'],
   props: {
@@ -114,11 +104,6 @@ export default {
       required: false,
       default: true
     },
-    withGoogleDrive: {
-      type: Boolean,
-      required: false,
-      default: false
-    },
     title: {
       type: String,
       required: false,
@@ -130,7 +115,7 @@ export default {
       default: 'image/*, application/pdf, application/zip, application/json'
     }
   },
-  emits: ['success', 'error', 'loading', 'click-google-drive'],
+  emits: ['success', 'error', 'loading'],
   data () {
     return {
       isLoading: false,
