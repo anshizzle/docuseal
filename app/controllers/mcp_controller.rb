@@ -9,7 +9,8 @@ class McpController < ActionController::Metal
     'create_template_with_fields' => Mcp::CreateTemplateWithFieldsController,
     'preview_template' => Mcp::PreviewTemplateController,
     'send_documents' => Mcp::SendDocumentsController,
-    'search_documents' => Mcp::SearchDocumentsController
+    'search_documents' => Mcp::SearchDocumentsController,
+    'invite_user' => Mcp::InviteUserController
   }.freeze
 
   TOOLS = TOOL_CONTROLLERS.map { |_, controller| controller::SCHEMA }.freeze
