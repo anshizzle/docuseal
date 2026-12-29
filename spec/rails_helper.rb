@@ -78,9 +78,8 @@ RSpec.configure do |config|
     Sidekiq.testing!(:fake) if example.metadata[:sidekiq] == :inline
   end
 
-  config.before(multitenant: true) do
-    allow(Tsesign).to receive(:multitenant?).and_return(true)
-  end
+
+
 end
 
 ActiveSupport.run_load_hooks(:rails_specs, self)

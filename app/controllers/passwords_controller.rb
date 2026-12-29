@@ -12,7 +12,7 @@ class PasswordsController < Devise::PasswordsController
 
   def create
     super do |resource|
-      resource.errors.clear unless Tsesign.multitenant?
+      resource.errors.clear
     end
   end
 

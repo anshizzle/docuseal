@@ -46,12 +46,8 @@ module Tsesign
       end
   end
 
-  def multitenant?
-    ENV['MULTITENANT'] == 'true'
-  end
-
   def advanced_formats?
-    multitenant?
+    false
   end
 
   def demo?
@@ -73,7 +69,7 @@ module Tsesign
 
     @fulltext_search =
       if SearchEntry.table_exists?
-        Tsesign.multitenant? || AccountConfig.exists?(key: :fulltext_search, value: true)
+        AccountConfig.exists?(key: :fulltext_search, value: true)
       else
         false
       end
@@ -95,8 +91,6 @@ module Tsesign
   end
 
   def default_url_options
-    return DEFAULT_URL_OPTIONS if multitenant?
-
     @default_url_options ||= begin
       value = EncryptedConfig.find_by(key: EncryptedConfig::APP_URL_KEY)&.value if ENV['APP_URL'].blank?
       value ||= DEFAULT_APP_URL

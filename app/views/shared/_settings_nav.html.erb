@@ -32,12 +32,10 @@
         <li>
           <%= link_to t('account'), settings_account_path, class: 'text-base hover:bg-base-300', data: nav_link_data %>
         </li>
-        <% unless Tsesign.multitenant? %>
-          <% if can?(:read, EncryptedConfig.new(key: EncryptedConfig::FILES_STORAGE_KEY, account: current_account)) && true_user == current_user && ENV['S3_ATTACHMENTS_BUCKET'].blank? && ENV['GCS_BUCKET'].blank? && ENV['AZURE_CONTAINER'].blank? %>
-            <li>
-              <%= link_to t('storage'), settings_storage_index_path, class: 'text-base hover:bg-base-300', data: nav_link_data %>
-            </li>
-          <% end %>
+        <% if can?(:read, EncryptedConfig.new(key: EncryptedConfig::FILES_STORAGE_KEY, account: current_account)) && true_user == current_user && ENV['S3_ATTACHMENTS_BUCKET'].blank? && ENV['GCS_BUCKET'].blank? && ENV['AZURE_CONTAINER'].blank? %>
+          <li>
+            <%= link_to t('storage'), settings_storage_index_path, class: 'text-base hover:bg-base-300', data: nav_link_data %>
+          </li>
         <% end %>
         <% if can?(:read, AccountConfig) %>
           <li>
@@ -55,34 +53,18 @@
           </li>
         <% end %>
         <%= render 'shared/settings_nav_extra', nav_link_data: %>
-        <% if Tsesign.demo? || !Tsesign.multitenant? %>
-          <% if can?(:read, AccessToken) %>
-            <li>
-              <%= link_to 'API', settings_api_index_path, class: 'text-base hover:bg-base-300', data: nav_link_data %>
-            </li>
-          <% end %>
+        <% if can?(:read, AccessToken) %>
+          <li>
+            <%= link_to 'API', settings_api_index_path, class: 'text-base hover:bg-base-300', data: nav_link_data %>
+          </li>
         <% end %>
         <% if !Tsesign.demo? && can?(:manage, EncryptedConfig) && (current_user == true_user || current_account.testing?) %>
-          <% if !Tsesign.multitenant? && can?(:read, McpToken) && can?(:manage, :mcp) %>
+          <% if can?(:read, McpToken) && can?(:manage, :mcp) %>
             <li>
               <%= link_to 'MCP', settings_mcp_index_path, class: 'text-base hover:bg-base-300', data: nav_link_data %>
             </li>
           <% end %>
           <%= render 'shared/settings_nav_extra2', nav_link_data: %>
-          <% if (can?(:manage, EncryptedConfig) && current_user == true_user) || (current_user != true_user && current_account.testing?) %>
-            <%= form_for '', url: testing_account_path, method: current_account.testing? ? :delete : :post, html: { class: 'w-full' } do |f| %>
-              <li>
-                <label class="flex items-center text-base hover:bg-base-300 w-full justify-between">
-                  <span class="mr-2 w-full">
-                    <%= t('test_mode') %>
-                  </span>
-                  <submit-form data-on="change" class="flex">
-                    <%= f.check_box :testing_toggle, id: nil, class: 'toggle toggle-sm', checked: current_account.testing? %>
-                  </submit-form>
-                </label>
-              </li>
-            <% end %>
-          <% end %>
         <% end %>
       </ul>
     </menu-active>
@@ -90,7 +72,7 @@
       <a href="mailto:<%= Tsesign::SUPPORT_EMAIL %>" target="_blank" class="w-full block mt-4 underline">
         <%= Tsesign::SUPPORT_EMAIL %>
       </a>
-      <% if Tsesign.version.present? && !Tsesign.multitenant? && can?(:manage, EncryptedConfig) %>
+      <% if Tsesign.version.present? && can?(:manage, EncryptedConfig) %>
         <span class="badge badge-outline text-xs block mx-auto mt-4">
           v<%= Tsesign.version %>
         </span>

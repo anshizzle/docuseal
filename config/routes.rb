@@ -3,7 +3,7 @@
 Rails.application.routes.draw do
   mount LetterOpenerWeb::Engine, at: '/letter_opener' if Rails.env.development?
 
-  if !Tsesign.multitenant? && defined?(Sidekiq::Web)
+  if defined?(Sidekiq::Web)
     authenticated :user, ->(u) { u.sidekiq? } do
       mount Sidekiq::Web => '/jobs'
     end
@@ -56,7 +56,7 @@ Rails.application.routes.draw do
   resources :account_custom_fields, only: %i[create]
   resources :user_configs, only: %i[create]
   resources :encrypted_user_configs, only: %i[destroy]
-  resources :timestamp_server, only: %i[create] unless Tsesign.multitenant?
+  resources :timestamp_server, only: %i[create]
   resources :dashboard, only: %i[index]
   resources :search, only: %i[index]
   resources :setup, only: %i[index create]
@@ -104,7 +104,7 @@ Rails.application.routes.draw do
     resources :documents_metadata, only: %i[index], controller: 'template_documents_metadata'
     resources :documents_crop, only: %i[index create], controller: 'template_documents_crop'
     resources :clone_and_replace, only: %i[create], controller: 'templates_clone_and_replace'
-    resources :detect_fields, only: %i[create], controller: 'templates_detect_fields' unless Tsesign.multitenant?
+    resources :detect_fields, only: %i[create], controller: 'templates_detect_fields'
     resources :restore, only: %i[create], controller: 'templates_restore'
     resources :archived, only: %i[index], controller: 'templates_archived_submissions'
     resources :submissions, only: %i[new create]
@@ -124,11 +124,7 @@ Rails.application.routes.draw do
   resource :blobs_proxy, only: %i[show], path: '/blobs_proxy/:signed_uuid/*filename',
                          controller: 'api/active_storage_blobs_proxy'
 
-  if !Tsesign.multitenant? || Rails.env.local?
-    get '/disk/:encoded_key/*filename' => 'active_storage/disk#show', as: :rails_disk_service
-  end
-
-  ActiveSupport.run_load_hooks(:multitenant_routes, self) if Tsesign.multitenant?
+  get '/disk/:encoded_key/*filename' => 'active_storage/disk#show', as: :rails_disk_service
 
   resources :start_form, only: %i[show update], path: 'd', param: 'slug' do
     get :completed
@@ -181,15 +177,11 @@ Rails.application.routes.draw do
   resources :settings, only: %i[index]
 
   scope '/settings', as: :settings do
-    unless Tsesign.multitenant?
-      resources :storage, only: %i[index create], controller: 'storage_settings'
-      resources :search_entries_reindex, only: %i[create]
-      resources :mcp, only: %i[index new create destroy], controller: 'mcp_settings'
-    end
-    if Tsesign.demo? || !Tsesign.multitenant?
-      resources :api, only: %i[index create], controller: 'api_settings'
-      resource :reveal_access_token, only: %i[show create], controller: 'reveal_access_token'
-    end
+    resources :storage, only: %i[index create], controller: 'storage_settings'
+    resources :search_entries_reindex, only: %i[create]
+    resources :mcp, only: %i[index new create destroy], controller: 'mcp_settings'
+    resources :api, only: %i[index create], controller: 'api_settings'
+    resource :reveal_access_token, only: %i[show create], controller: 'reveal_access_token'
     resources :notifications, only: %i[index create], controller: 'notifications_settings'
     resource :esign, only: %i[show create new update destroy], controller: 'esign_settings'
     resources :users, only: %i[index]

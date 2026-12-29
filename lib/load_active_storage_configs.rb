@@ -16,7 +16,6 @@ module LoadActiveStorageConfigs
   end
 
   def reload
-    return if Tsesign.multitenant?
     return if IS_ENV_CONFIGURED
     return if Rails.env.test?
     return if Rails.env.development?

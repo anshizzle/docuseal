@@ -19,17 +19,6 @@ class SendTestWebhookRequestJob
 
     return unless webhook_url
 
-    if Tsesign.multitenant?
-      uri = begin
-        URI(webhook_url.url)
-      rescue URI::Error
-        Addressable::URI.parse(webhook_url.url).normalize
-      end
-
-      raise HttpsError, 'Only HTTPS is allowed.' if uri.scheme != 'https' || [443, nil].exclude?(uri.port)
-      raise LocalhostError, "Can't send to localhost." if uri.host.in?(SendWebhookRequest::LOCALHOSTS)
-    end
-
     body_json = {
       event_type: 'form.completed',
       timestamp: Time.current.iso8601,

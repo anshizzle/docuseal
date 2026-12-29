@@ -20,23 +20,21 @@ class AccountsController < ApplicationController
   def update
     current_account.update!(account_params)
 
-    unless Tsesign.multitenant?
-      @encrypted_config = EncryptedConfig.find_or_initialize_by(account: current_account,
-                                                                key: EncryptedConfig::APP_URL_KEY)
+    @encrypted_config = EncryptedConfig.find_or_initialize_by(account: current_account,
+                                                              key: EncryptedConfig::APP_URL_KEY)
 
-      if can?(:manage, @encrypted_config)
-        @encrypted_config.assign_attributes(app_url_params)
+    if can?(:manage, @encrypted_config)
+      @encrypted_config.assign_attributes(app_url_params)
 
-        unless URI.parse(@encrypted_config.value.to_s).class.in?([URI::HTTP, URI::HTTPS])
-          @encrypted_config.errors.add(:value, I18n.t('should_be_a_valid_url'))
+      unless URI.parse(@encrypted_config.value.to_s).class.in?([URI::HTTP, URI::HTTPS])
+        @encrypted_config.errors.add(:value, I18n.t('should_be_a_valid_url'))
 
-          return render :show, status: :unprocessable_content
-        end
-
-        @encrypted_config.save!
-
-        Tsesign.refresh_default_url_options!
+        return render :show, status: :unprocessable_content
       end
+
+      @encrypted_config.save!
+
+      Tsesign.refresh_default_url_options!
     end
 
     with_locale do

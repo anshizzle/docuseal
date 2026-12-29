@@ -28,7 +28,7 @@
         </div>
       <% end %>
       <% encrypted_config = @encrypted_config || EncryptedConfig.find_or_initialize_by(account: current_account, key: EncryptedConfig::APP_URL_KEY) %>
-      <% if !Tsesign.multitenant? && can?(:manage, encrypted_config) && !current_account.testing? && ENV['APP_URL'].blank? %>
+      <% if can?(:manage, encrypted_config) && !current_account.testing? && ENV['APP_URL'].blank? %>
         <%= fields_for encrypted_config do |ff| %>
           <div class="form-control">
             <%= ff.label :value, t('app_url'), class: 'label' %>
@@ -133,7 +133,7 @@
           <% end %>
         <% end %>
         <% account_config = AccountConfig.find_or_initialize_by(account: current_account, key: AccountConfig::ALLOW_TO_DECLINE_KEY) %>
-        <% if can?(:manage, account_config) && (!turbo_native_app? || !Tsesign.multitenant? || can?(:manage, :disable_decline)) %>
+        <% if can?(:manage, account_config) && (!turbo_native_app? || can?(:manage, :disable_decline)) %>
           <%= form_for account_config, url: account_configs_path, method: :post do |f| %>
             <%= f.hidden_field :key %>
             <div class="flex items-center justify-between gap-4 py-2.5">
@@ -143,7 +143,7 @@
                   <%= svg_icon('info_circle', class: 'w-4 h-4 shrink-0') %>
                 </span>
               </div>
-              <% if !Tsesign.multitenant? || can?(:manage, :disable_decline) %>
+              <% if can?(:manage, :disable_decline) %>
                 <submit-form data-on="change" class="flex">
                   <%= f.check_box :value, class: 'toggle', checked: account_config.value != false %>
                 </submit-form>
@@ -156,7 +156,7 @@
           <% end %>
         <% end %>
         <% account_config = AccountConfig.find_or_initialize_by(account: current_account, key: AccountConfig::ALLOW_TO_DELEGATE_KEY) %>
-        <% if can?(:manage, account_config) && (!turbo_native_app? || !Tsesign.multitenant? || can?(:manage, :delegate_form)) %>
+        <% if can?(:manage, account_config) && (!turbo_native_app? || can?(:manage, :delegate_form)) %>
           <%= form_for account_config, url: account_configs_path, method: :post do |f| %>
             <%= f.hidden_field :key %>
             <div class="flex items-center justify-between gap-4 py-2.5">
@@ -166,7 +166,7 @@
                   <%= svg_icon('info_circle', class: 'w-4 h-4 shrink-0') %>
                 </span>
               </div>
-              <% if !Tsesign.multitenant? || can?(:manage, :delegate_form) %>
+              <% if can?(:manage, :delegate_form) %>
                 <submit-form data-on="change" class="flex">
                   <%= f.check_box :value, class: 'toggle', checked: account_config.value == true %>
                 </submit-form>
@@ -246,8 +246,7 @@
             </div>
           <% end %>
         <% end %>
-        <% if !Tsesign.multitenant? || can?(:manage, :personalization_advanced) %>
-          <% account_config = AccountConfig.find_or_initialize_by(account: current_account, key: AccountConfig::ENFORCE_SIGNING_ORDER_KEY) %>
+        <% account_config = AccountConfig.find_or_initialize_by(account: current_account, key: AccountConfig::ENFORCE_SIGNING_ORDER_KEY) %>
           <% if can?(:manage, account_config) %>
             <%= form_for account_config, url: account_configs_path, method: :post do |f| %>
               <%= f.hidden_field :key %>
@@ -264,9 +263,7 @@
               </div>
             <% end %>
           <% end %>
-        <% end %>
-        <% if !Tsesign.multitenant? || can?(:manage, :personalization_advanced) %>
-          <% account_config = AccountConfig.find_or_initialize_by(account: current_account, key: AccountConfig::WITH_FILE_LINKS_KEY) %>
+        <% account_config = AccountConfig.find_or_initialize_by(account: current_account, key: AccountConfig::WITH_FILE_LINKS_KEY) %>
           <% if can?(:manage, account_config) %>
             <%= form_for account_config, url: account_configs_path, method: :post do |f| %>
               <%= f.hidden_field :key %>
@@ -280,9 +277,8 @@
               </div>
             <% end %>
           <% end %>
-        <% end %>
         <%= render 'extra_preferences' %>
-        <% if !Tsesign.multitenant? && SearchEntry.table_exists? && (!Tsesign.fulltext_search? || params[:reindex] == 'true') && can?(:manage, EncryptedConfig) %>
+        <% if SearchEntry.table_exists? && (!Tsesign.fulltext_search? || params[:reindex] == 'true') && can?(:manage, EncryptedConfig) %>
           <div class="flex items-center justify-between gap-4 py-2.5">
             <span>
               <%= t('efficient_search_with_search_index') %>
@@ -294,14 +290,8 @@
     <% end %>
     <%= render 'compliances' %>
     <%= render 'integrations' %>
-    <% if can?(:manage, current_account) && Tsesign.multitenant? && true_user == current_user %>
-      <div class="px-1 mt-8">
-        <h2 class="text-2xl font-bold mb-2">
-          <%= t('danger_zone') %>
-        </h2>
-        <%= button_to button_title(title: t('delete_my_account')), settings_account_path, class: 'btn btn-outline btn-error block', data: { turbo_confirm: t('you_are_scheduling_your_account_for_deletion_after_deletion_your_data_will_be_permanently_removed_and_cannot_be_recovered_click_ok_if_you_would_like_to_continue') }, method: :delete, id: :account_delete_button %>
-      </div>
-    <% end %>
+
+
   </div>
   <div class="w-0 lg:w-52"></div>
 </div>

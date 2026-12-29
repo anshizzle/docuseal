@@ -59,8 +59,6 @@ module Mcp
     end
 
     def verify_mcp_enabled!
-      return if Tsesign.multitenant?
-
       return if AccountConfig.exists?(account_id: current_user.account_id,
                                       key: AccountConfig::ENABLE_MCP_KEY,
                                       value: true)

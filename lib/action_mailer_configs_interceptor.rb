@@ -30,16 +30,14 @@ module ActionMailerConfigsInterceptor
       return message
     end
 
-    unless Tsesign.multitenant?
-      email_configs = EncryptedConfig.order(:account_id).find_by(key: EncryptedConfig::EMAIL_SMTP_KEY)
+    email_configs = EncryptedConfig.order(:account_id).find_by(key: EncryptedConfig::EMAIL_SMTP_KEY)
 
-      if email_configs
-        message.delivery_method(:smtp, build_smtp_configs_hash(email_configs))
+    if email_configs
+      message.delivery_method(:smtp, build_smtp_configs_hash(email_configs))
 
-        message.from = %("#{email_configs.account.name.to_s.delete('"')}" <#{email_configs.value['from_email']}>)
-      else
-        message.delivery_method(:test)
-      end
+      message.from = %("#{email_configs.account.name.to_s.delete('"')}" <#{email_configs.value['from_email']}>)
+    else
+      message.delivery_method(:test)
     end
 
     message

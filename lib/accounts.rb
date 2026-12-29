@@ -79,13 +79,7 @@ module Accounts
 
   def load_signing_pkcs(account)
     cert_data =
-      if Tsesign.multitenant?
-        data = EncryptedConfig.find_by(account:, key: EncryptedConfig::ESIGN_CERTS_KEY)&.value
-
-        return Tsesign.default_pkcs if data.blank?
-
-        data
-      else
+      begin
         return Tsesign.default_pkcs if Tsesign::CERTS.present?
 
         EncryptedConfig.find_by(account:, key: EncryptedConfig::ESIGN_CERTS_KEY)&.value ||
@@ -104,27 +98,17 @@ module Accounts
   end
 
   def load_timeserver_url(account)
-    if Tsesign.multitenant?
-      Tsesign::TIMESERVER_URL
-    else
-      url = EncryptedConfig.find_by(account:, key: EncryptedConfig::TIMESTAMP_SERVER_URL_KEY)&.value
+    url = EncryptedConfig.find_by(account:, key: EncryptedConfig::TIMESTAMP_SERVER_URL_KEY)&.value
 
-      unless Tsesign.multitenant?
-        url ||=
-          Account.order(:id).first.encrypted_configs.find_by(key: EncryptedConfig::TIMESTAMP_SERVER_URL_KEY)&.value
-      end
+    url ||=
+      Account.order(:id).first.encrypted_configs.find_by(key: EncryptedConfig::TIMESTAMP_SERVER_URL_KEY)&.value
 
-      url
-    end.presence
+    url.presence
   end
 
   def load_trusted_certs(account)
     cert_data =
-      if Tsesign.multitenant?
-        value = EncryptedConfig.find_by(account:, key: EncryptedConfig::ESIGN_CERTS_KEY)&.value || {}
-
-        Tsesign::CERTS.merge(value)
-      elsif Tsesign::CERTS.present?
+      if Tsesign::CERTS.present?
         Tsesign::CERTS
       else
         EncryptedConfig.find_by(key: EncryptedConfig::ESIGN_CERTS_KEY)&.value || {}
@@ -146,7 +130,6 @@ module Accounts
   end
 
   def can_send_emails?(_account, **_params)
-    return true if Tsesign.multitenant?
     return true if Rails.env.development?
     return true if ENV['SMTP_ADDRESS'].present?
 

@@ -12,22 +12,6 @@ class SessionsController < Devise::SessionsController
   def create
     email = sign_in_params[:email].to_s.downcase
 
-    if Tsesign.multitenant? && !User.exists?(email:)
-      Rollbar.warning('Sign in new user') if defined?(Rollbar)
-
-      respond_to do |format|
-        format.html do
-          redirect_to new_registration_path(sign_up: true, user: sign_in_params.slice(:email)),
-                      notice: t('create_a_new_account')
-        end
-        format.json do
-          render json: { sign_up: true, notice: t('create_a_new_account') }, status: :unprocessable_content
-        end
-      end
-
-      return
-    end
-
     if User.exists?(email:, otp_required_for_login: true) && sign_in_params[:otp_attempt].blank?
       respond_to do |format|
         format.html { render :otp, locals: { resource: User.new(sign_in_params) }, status: :unprocessable_content }

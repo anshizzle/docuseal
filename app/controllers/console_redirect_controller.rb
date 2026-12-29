@@ -10,7 +10,7 @@ class ConsoleRedirectController < ApplicationController
     end
 
     if request.path == '/upgrade'
-      params[:redir] = Tsesign.multitenant? ? "#{Tsesign::CONSOLE_URL}/plans" : "#{Tsesign::CONSOLE_URL}/on_premises"
+      params[:redir] = "#{Tsesign::CONSOLE_URL}/on_premises"
     end
 
     params[:redir] = "#{Tsesign::CONSOLE_URL}/manage" if request.path == '/manage'

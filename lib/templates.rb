@@ -50,10 +50,10 @@ module Templates
   def shared(current_user)
     account = current_user.account
 
-    return Template.none if Tsesign.multitenant? ? !account.testing? : !account.linked_account_account
+    return Template.none unless account.linked_account_account
 
     shared_account_ids = [current_user.account_id]
-    shared_account_ids << TemplateSharing::ALL_ID if !Tsesign.multitenant? && !account.testing?
+    shared_account_ids << TemplateSharing::ALL_ID unless account.testing?
 
     exists_access = TemplateAccess.where(TemplateAccess.arel_table[:template_id].eq(Template.arel_table[:id]))
                                   .select(1).arel.exists

@@ -16,13 +16,6 @@ module SendWebhookRequest
   def call(webhook_url, event_uuid:, event_type:, record:, data:, attempt: 0)
     uri = parse_uri(webhook_url.url)
 
-    if Tsesign.multitenant?
-      raise HttpsError, 'Only HTTPS is allowed.' if (uri.scheme != 'https' || [443, nil].exclude?(uri.port)) &&
-                                                    !AccountConfig.exists?(key: :allow_http,
-                                                                           account_id: webhook_url.account_id)
-      raise LocalhostError, "Can't send to localhost." if uri.host.in?(LOCALHOSTS)
-    end
-
     webhook_event = create_webhook_event(webhook_url, event_uuid:, event_type:, record:)
 
     return if AUTOMATED_RETRY_RANGE.cover?(attempt.to_i) && webhook_event&.status == 'success'

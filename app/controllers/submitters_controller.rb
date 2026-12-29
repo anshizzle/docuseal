@@ -58,14 +58,7 @@ class SubmittersController < ApplicationController
 
   def maybe_resend_email_sms(submitter, params)
     if params[:send_email] == '1' && submitter.email.present?
-      is_sent_recently = Tsesign.multitenant? &&
-                         EmailEvent.exists?(email: submitter.email,
-                                            tag: %w[submitter_invitation submitter_view_invitation],
-                                            emailable: submitter,
-                                            event_type: 'send',
-                                            created_at: 4.hours.ago..Time.current)
-
-      SendSubmitterInvitationEmailJob.perform_async('submitter_id' => submitter.id) unless is_sent_recently
+      SendSubmitterInvitationEmailJob.perform_async('submitter_id' => submitter.id)
     end
 
     return if submitter.phone.blank?

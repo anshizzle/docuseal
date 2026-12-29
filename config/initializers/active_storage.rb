@@ -6,11 +6,7 @@ ActiveSupport.on_load(:active_storage_attachment) do
   has_many_attached :preview_images
 
   def self.service_url_time
-    return unless Tsesign.multitenant?
-
-    now = Time.current
-
-    now.min < 30 ? now.beginning_of_hour : now.beginning_of_hour + 30.minutes
+    nil
   end
 
   def signed_uuid

@@ -186,13 +186,7 @@ class SubmitterMailer < ApplicationMailer
 
     assign_message_metadata('otp_verification_email', submitter)
 
-    from =
-      if Tsesign.multitenant? &&
-         AccountConfig.exists?(account_id: submitter.account_id, key: 'custom_otp_email', value: true)
-        from_address_for_submitter(submitter)
-      else
-        default_params[:from]
-      end
+    from = default_params[:from]
 
     I18n.with_locale(locale || submitter.account.locale) do
       mail(to: submitter.email, from:, subject: I18n.t('email_verification'))
@@ -317,9 +311,5 @@ class SubmitterMailer < ApplicationMailer
     email_config ? email_config.value['body'].presence : nil
   end
 
-  def maybe_set_custom_domain(submitter)
-    if Tsesign.multitenant? && (config = AccountConfig.find_by(account_id: submitter.account_id, key: :custom_domain))
-      @custom_domain = config.value
-    end
-  end
+  def maybe_set_custom_domain(_submitter); end
 end
