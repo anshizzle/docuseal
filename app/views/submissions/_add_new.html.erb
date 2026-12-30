@@ -5,7 +5,7 @@
     <%= svg_icon('users_plus', class: 'w-4 h-4 stroke-2') %>
     <span><%= t('add_new') %></span>
   </label>
-  <ul tabindex="0" class="<%= turbo_native_app? ? 'hidden' : 'z-10 dropdown-content p-2 mt-1 shadow menu bg-base-100 rounded-box' %>" style="left: 50%; --tw-translate-x: -50%">
+  <ul tabindex="0" class="<%= turbo_native_app? ? 'hidden' : 'z-10 dropdown-content p-2 mt-1 shadow-lg menu bg-base-100 rounded-xl border border-base-content/10' %>" style="left: 50%; --tw-translate-x: -50%">
     <li>
       <native-menu-action data-icon="user_plus" data-label="<%= t('recipients') %>" class="grid-cols-1 p-0">
         <a href="#" class="flex items-center gap-2 px-4 py-2" data-action="click:dynamic-list#addItem">

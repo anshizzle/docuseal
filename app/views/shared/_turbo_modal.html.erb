@@ -9,13 +9,13 @@
   <turbo-frame id="modal">
     <turbo-modal class="modal modal-open items-start !animate-none overflow-y-auto" data-close-after-submit="<%= local_assigns.key?(:close_after_submit) ? local_assigns[:close_after_submit] : true %>">
       <div class="absolute top-0 bottom-0 right-0 left-0" data-action="click:turbo-modal#close"></div>
-      <div class="modal-box pt-4 pb-6 px-6 mt-20 max-h-none">
+      <div class="modal-box pt-5 pb-6 px-6 mt-20 max-h-none rounded-2xl shadow-[0_18px_55px_-30px_rgba(15,23,42,0.15)] border border-base-content/5">
         <% if local_assigns[:title] %>
-          <div class="flex justify-between items-center border-b pb-2 mb-2 font-medium">
+          <div class="flex justify-between items-center border-b border-base-content/10 pb-3 mb-3 font-medium">
             <span>
               <%= local_assigns[:title] %>
             </span>
-            <a href="#" class="text-xl" data-action="click:turbo-modal#close">&times;</a>
+            <a href="#" class="text-xl text-base-content/40 hover:text-base-content/70 transition-colors" data-action="click:turbo-modal#close">&times;</a>
           </div>
         <% end %>
         <div>

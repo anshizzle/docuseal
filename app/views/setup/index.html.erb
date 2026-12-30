@@ -1,9 +1,11 @@
-<div class="max-w-xl mx-auto px-2">
-  <h1 class="flex text-4xl font-bold items-center justify-center my-8 space-x-2">
+<div class="max-w-xl mx-auto px-4 mt-12">
+  <div class="bg-white rounded-2xl shadow-[0_18px_55px_-30px_rgba(15,23,42,0.15)] p-8 md:p-10">
+  <h1 class="flex text-3xl font-bold items-center justify-center mb-2 space-x-2">
     <span><%= t('initial_setup') %></span>
-    <%= svg_icon('waving_hand', class: 'h-10 w-10') %>
+    <%= svg_icon('waving_hand', class: 'h-8 w-8') %>
   </h1>
-  <%= form_for '', html: { class: 'space-y-6' }, url: setup_index_path do |f| %>
+  <p class="text-center text-base-content/60 text-sm mb-8"><%= t('configure_your_account') rescue 'Configure your account to get started' %></p>
+  <%= form_for '', html: { class: 'space-y-5' }, url: setup_index_path do |f| %>
     <div class="space-y-2">
       <%= fields_for @user do |ff| %>
         <div class="grid gap-2 md:grid-cols-2 md:gap-4">
@@ -63,8 +65,9 @@
         </div>
       <% end %>
     </div>
-    <div class="form-control">
-      <%= f.button button_title, class: 'base-button' %>
+    <div class="form-control pt-2">
+      <%= f.button button_title, class: 'base-button w-full' %>
     </div>
   <% end %>
+  </div>
 </div>

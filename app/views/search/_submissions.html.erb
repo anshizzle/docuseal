@@ -1,7 +1,7 @@
 <% if submissions.present? %>
   <div class="mb-5">
     <div class="px-4 mb-1 text-xs font-semibold uppercase tracking-wide"><%= t('submissions') %></div>
-    <div id="search_submissions" class="bg-base-200 rounded-2xl divide-y divide-base-300">
+    <div id="search_submissions" class="bg-white border border-base-content/10 shadow-sm rounded-2xl divide-y divide-base-content/10">
       <%= render partial: 'search/submission', collection: submissions %>
     </div>
     <%= render 'shared/infinite_scroll', pagy: pagy if pagy %>

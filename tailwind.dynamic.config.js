@@ -12,9 +12,9 @@ module.exports = {
     extend: {
       colors: {
         'base-100': '#ffffff',
-        'base-200': '#f5f5f5',
-        'base-300': '#e2e8f0',
-        'base-content': '#1a1a2e'
+        'base-200': '#F1FAFF',
+        'base-300': '#D9F3FF',
+        'base-content': '#374151'
       }
     }
   }

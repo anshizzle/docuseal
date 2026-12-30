@@ -7,7 +7,7 @@
 @layer base {
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Oswald', ui-sans-serif, system-ui, sans-serif;
-    font-weight: 800;
+    font-weight: 600;
     text-transform: uppercase;
   }
 }
@@ -40,35 +40,43 @@ button[disabled] .enabled, button.btn-disabled .enabled {
 }
 
 .input-bordered {
-  @apply border-base-content/20;
+  @apply border-base-content/15;
 }
 
 .select-bordered {
-  @apply border-base-content/20;
+  @apply border-base-content/15;
 }
 
 .textarea-bordered {
-  @apply border-base-content/20;
+  @apply border-base-content/15;
 }
 
 .base-textarea {
-  @apply textarea textarea-bordered bg-white rounded-3xl;
+  @apply textarea textarea-bordered bg-white rounded-lg;
 }
 
 .btn {
-  @apply no-animation;
+  @apply no-animation font-medium tracking-wide;
 }
 
 .base-input {
-  @apply input input-bordered bg-white;
+  @apply input input-bordered bg-white rounded-lg;
 }
 
 .base-button {
-  @apply btn btn-secondary text-white text-base;
+  @apply btn btn-primary text-white text-base rounded-lg shadow-sm;
+}
+
+.base-button:hover {
+  @apply shadow-md;
 }
 
 .white-button {
-  @apply btn btn-outline text-base bg-white border-2;
+  @apply btn btn-outline text-base bg-white border border-base-content/15 rounded-lg;
+}
+
+.white-button:hover {
+  @apply bg-base-200 border-base-content/25;
 }
 
 .base-checkbox {
