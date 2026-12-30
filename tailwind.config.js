@@ -34,7 +34,7 @@ module.exports = {
           success: '#22C55E',
           warning: '#FF9F1C',
           error: '#EF4444',
-          '--rounded-btn': '0.5rem',
+          '--rounded-btn': '0.25rem',
           '--tab-border': '2px',
           '--tab-radius': '.5rem'
         }

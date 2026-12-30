@@ -24,7 +24,29 @@ module AccountConfigs
 
   def find_or_initialize_for_key(account, key)
     find_for_account(account, key) ||
-      account.account_configs.new(key:)
+      account.account_configs.new(key:, value: default_value_for(key))
+  end
+
+  def default_value_for(key)
+    case key
+    when 'submitter_invitation_email'
+      { 'subject' => I18n.t(:you_are_invited_to_sign_a_document),
+        'body' => I18n.t(:submitter_invitation_email_sign_body) }
+    when 'submitter_view_invitation_email'
+      { 'subject' => I18n.t(:you_are_invited_to_view_a_document),
+        'body' => I18n.t(:submitter_invitation_email_view_body) }
+    when 'submitter_invitation_reminder_email'
+      { 'subject' => I18n.t(:you_are_invited_to_sign_a_document),
+        'body' => I18n.t(:submitter_invitation_email_sign_body) }
+    when 'submitter_completed_email'
+      { 'subject' => I18n.t(:template_name_has_been_completed_by_submitters),
+        'body' => I18n.t(:submitter_completed_email_body) }
+    when 'submitter_documents_copy_email'
+      { 'subject' => I18n.t(:your_document_copy),
+        'body' => I18n.t(:submitter_documents_copy_email_body) }
+    else
+      {}
+    end
   end
 
   def find_for_account(account, key)

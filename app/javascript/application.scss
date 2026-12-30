@@ -64,7 +64,7 @@ button[disabled] .enabled, button.btn-disabled .enabled {
 }
 
 .base-button {
-  @apply btn btn-primary text-white text-base rounded-lg shadow-sm;
+  @apply btn btn-primary text-white text-base rounded shadow-sm;
 }
 
 .base-button:hover {
@@ -72,7 +72,7 @@ button[disabled] .enabled, button.btn-disabled .enabled {
 }
 
 .white-button {
-  @apply btn btn-outline text-base bg-white border border-base-content/15 rounded-lg;
+  @apply btn btn-outline text-base bg-white border border-base-content/15 rounded;
 }
 
 .white-button:hover {
